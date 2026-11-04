@@ -213,7 +213,7 @@ pnpm --dir v3.16.3 tauri build
 ## 👨‍💻 توسعه‌دهنده و سازنده (Author & Developer)
 
 طراحی و پیاده‌سازی توسط **ابوالفضل افخمی (Abolfazl Afkhami)**:
-* 🌐 **GitHub:** [https://github.com/Abolfazl-Afkhami](https://github.com/Abolfazl-Afkhami)
+* 🪲 **GitHub:** [https://github.com/Abolfazl-Afkhami](https://github.com/Abolfazl-Afkhami)
 * ✈️ **Telegram:** [https://t.me/Afkhami_AI](https://t.me/Afkhami_AI)
 * 💼 **LinkedIn:** [https://linkedin.com/in/abolfazl-afkhami](https://linkedin.com/in/abolfazl-afkhami)
 
