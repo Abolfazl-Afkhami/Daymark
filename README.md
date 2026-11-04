@@ -1,244 +1,350 @@
 <div align="center">
 
 # Daymark ⏱️
+### High-Performance Local-First Personal Telemetry, Habit Engineering, Deep Work & Knowledge Vault OS
 
-**سیستم جامع تله‌متری زمان، مدیریت عادت‌ها، پروژه‌های مهندسی و خزانه دانش شخصی**  
-*Personal Time-Telemetry, Habit Tracking, Engineering Project Management & Knowledge Vault*
+[![Version](https://img.shields.io/badge/Release-v3.16.3-blue.svg?style=for-the-badge&logo=tauri)](https://github.com/Abolfazl-Afkhami/Daymark/releases/tag/v3.16.3)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D6.svg?style=for-the-badge&logo=windows)](https://github.com/Abolfazl-Afkhami/Daymark/releases/tag/v3.16.3)
+[![Core](https://img.shields.io/badge/Core-Rust%20(MSVC)-DEA584.svg?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
+[![Database](https://img.shields.io/badge/Database-SQLite%20(WAL%20Bundled)-003B57.svg?style=for-the-badge&logo=sqlite)](https://sqlite.org/)
+[![UI](https://img.shields.io/badge/Frontend-React%2018%20%2B%20TypeScript-61DAFB.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
 
-[![Version](https://img.shields.io/badge/version-v2.1.0-blue.svg)](https://github.com/Abolfazl-Afkhami/Daymark/releases)
-[![Next.js](https://img.shields.io/badge/Next.js-14%20(App%20Router)-black.svg)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6.svg)](https://www.typescriptlang.org/)
-[![SQLite](https://img.shields.io/badge/SQLite-WAL%20%2B%20Drizzle%20ORM-003B57.svg)](https://orm.drizzle.team/)
-[![Tests](https://img.shields.io/badge/Tests-Vitest-6E9F18.svg)](https://vitest.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+---
 
-[**🇮🇷 مستندات کامل فارسی**](#-معرفی-پروژه) · [**🇺🇸 English Documentation**](#-english-documentation) · [**📐 مشخصات فنی (SPECIFICATION.md)**](./SPECIFICATION.md)
+### [🇮🇷 فارسی](#-فارسی---مستندات-جامع-مهندسی) | [🇬🇧 English](#-english---comprehensive-engineering-documentation) | [🇸🇦 العربية](#-العربية---التوثيق-الهندسي-الشامل) | [🇪🇸 Español](#-español---documentación-técnica-integral)
+
+---
+
+#### ⬇️ Download Official Binaries (v3.16.3)
+[**Daymark_3.16.3_x64-setup.exe (Installer)**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/Daymark_3.16.3_x64-setup.exe) • [**daymark.exe (Standalone Portable)**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/daymark.exe)
 
 </div>
 
 ---
 
-## 📌 معرفی پروژه
+# 🇮🇷 فارسی - مستندات جامع مهندسی
 
-**Daymark** یک داشبورد بهره‌وری تک‌کاربره، **Local-First** (مبتنی بر ذخیره‌سازی محلی بدون وابستگی به کلود) و موبایل‌محور است که برای نیازهای واقعی یک دانش‌آموز/دانشجوی علوم پایه (ریاضی و فیزیک) و مهندس نرم‌افزار/هوش مصنوعی طراحی و توسعه یافته است.
+## ۱. معماری و فلسفه طراحی (Architecture & Principles)
 
-برخلاف ابزارهای عمومی مدیریت تسک که یا بیش از حد ساده هستند و یا درگیر پیچیدگی‌های تیمی و سازمانی می‌شوند، Daymark روی **اندازه‌گیری دقیق کار عمیق (Deep Work)**، **پیوستگی عادت‌ها**، **پیشبرد پروژه‌های مهندسی** و **تثبیت دانش علمی (مرور با فاصله و تحلیل تست/آزمون)** تمرکز دارد. تمام داده‌ها روی سیستم شخصی کاربر در پایگاه‌داده SQLite با پیکربندی `WAL` ذخیره می‌شوند تا سرعت پاسخ‌دهی آنی و مالکیت کامل داده‌ها تضمین شود.
+**Daymark** یک سیستم‌عامل دسکتاپ تک‌کاربره برای مدیریت انضباط شخصی، کار عمیق (Deep Work)، رهگیری عادت‌ها، پیشبرد پروژه‌ها و تثبیت دانش است که با بازنویسی کامل در نسخه **v3.16.3**، بر بستر **Tauri v2** و هسته بومی **Rust (MSVC)** طراحی گردیده است.
 
----
-
-## ✨ قابلیت‌ها و ماژول‌های کلیدی
-
-### ۱. میز فرمان روزانه (Today — Mission Control)
-- **نوار پیوستگی (Continuity Strip):** نمایش وضعیت فعالیت روزهای اخیر و استریک کلی در یک نگاه.
-- **تشخیص هوشمند روزهای ثبت‌نشده (Retroactive Gap Detector):** شناسایی خودکار روزهایی که فراموش کرده‌اید لاگ بزنید (`gap-detector`) با امکان ثبت گذشته‌نگر (Retroactive Logging) یا رد کردن مجاز (Skip/Exemption) برای جلوگیری از تخریب ناعادلانه استریک‌ها.
-- **سکوی پرتاب سریع (Quick Launchpad):** شروع سریع تایمر تمرکز، ثبت عادت یا ایجاد تسک جدید بدون جابه‌جایی بین صفحات.
-- **کارت تسک‌های فعال (Today Tasks Card):** تجمیع تسک‌های باز از پروژه‌های در حال اجرا برای تمرکز روی اولویت‌های روز.
-
-### ۲. مهندسی عادت‌ها و استریک‌های منعطف (Habits Engine)
-- **پشتیبانی از دو مدل عادت:**
-  - **بولین (Boolean):** انجام شد / نشد (مثل ورزش روزانه).
-  - **کمّی (Quantitative):** مبتنی بر مقدار هدف و واحد شمارش (مثل مطالعه ۳۰ صفحه کتاب یا ۶۰ دقیقه کدنویسی).
-- **سیستم معافیت و استراحت (Skip / Exemption):** امکان ثبت روزهای مرخصی، بیماری یا امتحانات به‌عنوان `Skipped` بدون شکسته شدن زنجیره استریک (`streaks.ts`).
-- **الگوهای تکرار متنوع:** روزانه، روزهای خاص هفته یا اهداف دفعات هفتگی (`recurrence.ts`).
-
-### ۳. تایمر تمرکز و تله‌متری کار عمیق (Focus & Time Telemetry)
-- **تایمر دقیق جلسات تمرکز (`FocusTimer`):** ثبت جلسات کار عمیق (Pomodoro یا زمان آزاد) همراه با بازخورد صوتی (`focus-audio.ts`).
-- **همگام‌سازی اتمیک با اهداف و پروژه‌ها:** اتصال مستقیم هر جلسه تمرکز به یک هدف (Goal) یا پروژه (Project) مشخص؛ با اتمام جلسه، زمان صرف‌شده به‌صورت خودکار به پیشرفت هدف مرتبط اضافه می‌شود.
-- **تشخیص تداخل زمانی (`overlap.ts`):** جلوگیری از ثبت جلسات همپوشان در تاریخچه فعالیت‌ها.
-
-### ۴. خزانه دانش، مرور با فاصله و مدیریت آزمون (Knowledge Vault & Study Engine)
-- **سیستم مرور با فاصله مبتنی بر الگوریتم SM-2 (`SpacedRepetitionDeck`):** ساخت فلش‌کارت‌های علمی و فنی (فرمول‌ها، مفاهیم الگوریتمی، نکات درسی) و زمان‌بندی خودکار دفعات مرور بر اساس کیفیت یادآوری (امتیاز ۰ تا ۵ در موتور `study-engine.ts`).
-- **مدیریت آزمون‌های آزمایشی و تست‌زنی مبحثی (`ExamAndPracticeManager`):** ثبت نتایج آزمون‌های چنددرسی و جلسات تست‌زنی، محاسبه دقیق درصد خام (با اعمال فرمول نمره منفی استاندارد) و رصد نقاط ضعف و قوت در دروس مختلف.
-
-### ۵. مدیریت اهداف و پروژه‌های مهندسی (Goals & Projects)
-- **اهداف کلان و خرد (`/goals`):** تعریف اهداف زمان‌دار با شاخص‌های عددی، دسته‌بندی رنگ‌بندی‌شده و رصد درصد پیشرفت.
-- **پروژه‌ها و چک‌لیست تسک‌ها (`/projects`):** مدیریت پروژه‌های نرم‌افزاری یا مطالعاتی با ساختار چک‌لیست (`TaskChecklist`)، وضعیت پروژه (فعال، متوقف، تکمیل‌شده) و پیوند به جلسات تمرکز.
-
-### ۶. داشبورد تحلیل عملکرد (Analytics & Telemetry)
-- **نقشه حرارتی فعالیت‌ها (`ActivityHeatmap`):** نمایش گرافیکی پیوستگی فعالیت‌ها در طول سال (مشابه گراف مشارکت‌های GitHub).
-- **نمودارهای تحلیلی (`AnalyticsChartsClient`):** تحلیل توزیع ساعت‌های تمرکز به تفکیک دسته‌بندی (تحصیلی، هوش مصنوعی، برنامه‌نویسی، رشد فردی)، نرخ تکمیل عادت‌ها و سرعت پیشبرد اهداف.
-
-### ۷. پالت دستورات سریع و تجربه کاربری (Command Palette & UI)
-- **پالت دستورات (`Ctrl+K` / `⌘K`):** ناوبری آنی بین صفحات، تغییر تم، تغییر زبان و اجرای دستورات متنی سریع از طریق `command-parser.ts` با تشخیص خودکار سیستم‌عامل کاربر.
-- **موتور چندتم بدون پرش تصویر (Zero-FOUC Multi-Theme Engine):** پشتیبانی از تم‌های متنوع (Light، Dark، Sepia، OLED و ...) با تزریق مستقیم متغیرهای CSS به ریشه DOM پیش از رندر صفحه.
-- **موتور تقویم دوگانه و دوزبانه کامل (Jalali & Gregorian + RTL/LTR):** پشتیبانی بومی و قطعی از تقویم **شمسی (جلالی)** و **میلادی** به همراه انتخابگر تاریخ اختصاصی (`DatePickerPopover` / `DatePickerDropdown`) و چیدمان دوطرفه کامل برای زبان فارسی (`RTL`) و انگلیسی (`LTR`).
-
-### ۸. مالکیت داده، پشتیبان‌گیری و یکپارچگی دیتابیس
-- **پشتیبان‌گیری و بازیابی ایمن (`/api/backup` & `/api/restore`):** خروجی گرفتن کامل از کل دیتابیس به فرمت `JSON` و بازیابی اطلاعات با اعتبارسنجی سخت‌گیرانه اسکیما توسط **Zod**.
-- **حذف ایمن رابطه‌ای (`delete-actions.ts`):** مدیریت حذف اهداف، پروژه‌ها و دسته‌بندی‌ها با حفظ یکپارچگی ارجاعات دیتابیس (Relational Integrity) و جلوگیری از ایجاد رکوردهای یتیم (Orphaned Records).
+### اصول بنیادین:
+1. **تقدم محلی (Local-First):** هیچ سرور خارجی، کلود اجباری یا اشتراک ماهانه‌ای وجود ندارد. دیتابیس مستقیماً در مسیر `%APPDATA%\com.daymark.app\daymark.db` ساکن است.
+2. **عدم رهگیری و امنیت داده (Zero-Telemetry):** حریم خصوصی ۱۰۰٪ تضمین شده است. هیچ درخواست شبکه یا متریال تحلیلی از سیستم کاربر خارج نمی‌شود.
+3. **هم‌روندی با ژورنالینگ WAL در SQLite:** اجرای خودکار `PRAGMA journal_mode = WAL`، `PRAGMA synchronous = NORMAL` و کنترل صف با `busy_timeout = 5000` مانع از بروز قفل جدول، خطای Disk I/O یا از دست رفتن اتمیسیته تراکنش‌ها در بارهای سنگین پردازشی می‌شود.
+4. **سیستم تقویم و زبان ماژولار:** تفکیک کامل زمان مدنی (Civil Date) بر مبنای استاندارد `ISO 8601` در سطح دیتابیس از نحوه نمایش آن با تقویم‌های هجری خورشیدی، میلادی و هجری قمری در رابط کاربری.
 
 ---
 
-## 🛠️ تکنولوژی‌های به‌کار رفته (Tech Stack)
+## ۲. ماژول‌های فنی و زیرسیستم‌های نرم‌افزار
 
-| لایه | تکنولوژی / ابزار | توضیح و نقش در معماری |
-| :--- | :--- | :--- |
-| **Framework** | Next.js 14 (App Router) + React 18 | معماری ترکیبی Server Components و Server Actions |
-| **Language** | TypeScript (Strict Mode) | فعال بودن `strict: true` و `noUncheckedIndexedAccess` برای ایمنی کامل نوع‌ها |
-| **Database** | SQLite (`better-sqlite3`) | ذخیره‌سازی محلی در حالت **WAL (Write-Ahead Logging)** با الگوی Singleton |
-| **ORM** | Drizzle ORM | مدیریت تایپ‌سیف کوئری‌ها و اسکیمای رابطه‌ای |
-| **Styling** | Tailwind CSS | طراحی واکنش‌گرا (Mobile-First)، پشتیبانی از RTL/LTR و سیستم تم مبتنی بر متغیرهای CSS |
-| **Charts & UI** | Recharts + Lucide Icons | مصورسازی داده‌های تحلیلی و آیکون‌های رابط کاربری |
-| **Calendar** | `jalaali-js` + Custom Civil Date | محاسبات دقیق تقویم شمسی و میلادی بدون خطای Timezone Drift |
-| **Validation** | Zod | اعتبارسنجی ورودی‌های Server Actions و فایل‌های پشتیبان |
-| **Testing** | Vitest | تست‌های واحد (Unit Tests) برای منطق دامنه، استریک‌ها، تقویم و موتور مطالعه |
+### ۱. میز فرمان روزانه (Today Mission Control)
+* **نوار پیوستگی اتمیک (Continuity Strip):** پایش نرخ انجام عادت‌ها، پایش ساعات کار عمیق و محاسبه پیوسته استریک روزانه.
+* **آشکارساز شکاف‌های ثبت‌نشده (Retroactive Gap Detector):** شناسایی روزهای ثبت‌نشده با الگوریتم فاصله‌سنج تقویمی و ارائه امکان ثبت گذشته‌نگر یا معافیت (Skip) جهت حفاظت از انگیزه و جلوگیری از شکست ناعادلانه زنجیره‌ها.
+* **سکوی دسترسی سریع (Quick Launchpad):** راه‌اندازی با یک کلیک برای شروع تمرکز عمیق، حل تست‌های مبحثی، ثبت کارنامه و یادداشت فرمول‌ها.
+
+### ۲. موتور عادات و استریک‌های منعطف (Habit Telemetry Engine)
+* **مدل‌های داده‌ای:** پشتیبانی هم‌زمان از عادات بولین (`BINARY`) و عادات مقداری کمّی (`QUANTITATIVE`) با واحد شمارش دلخواه.
+* **معافیت رسمی (Skip Protocol):** توانایی رد کردن یک روز به دلیل استراحت، بیماری یا سفر بدون صفر شدن زنجیره استریک.
+* **قوانین بازگشت (Recurrence Rules):** پشتیبانی از دوره‌های روزانه و روزهای برگزیده هفته.
+
+### ۳. اتاق تمرکز عمیق و تله‌متری زمان (Deep Focus & Active Break)
+* **تایمر دو حالته:** کرونومتر و تایمر معکوس پومودورو بدون تداخل با پردازش‌های پس‌زمینه.
+* **پروتکل استراحت فعال ۴ مرحله‌ای (Active Break Protocol):** کاهش پرش‌های دوپامینی با گام‌های تنفس، تمرینات فیزیکی، بازبینی اهداف و جلوگیری از سرگردانی ذهنی.
+* **اتصال اتمیک به پروژه‌ها و اهداف:** محاسبه خودکار زمان کار عمیق و تجمیع مستقیم آن در اهداف کمّی متناظر.
+* **نویزهای مهارکننده صوتی:** تولید بومی نویز قهوه‌ای و سفید به‌صورت آفلاین از طریق Web Audio API.
+
+### ۴. خزانه دانش، مرور لایتنر SM-2 و مدیریت آزمون‌ها (Vault & SRS)
+* **موتور مرور با فاصله SuperMemo-2:** زمان‌بندی محاسباتی تکرار فرمول‌ها و مفاهیم بر اساس ضریب بازآوری، درجه سختی (Grade 0-5) و فاکتور سهولت (`Ease Factor`).
+* **تحلیل‌گر تراز آزمون‌ها:** ثبت درصدهای تراز، تعیین رتبه شهری و کشوری، سقف تراز مؤسسات (قلم‌چی، ماز، گاج، خیلی سبز و...) و نرمال‌سازی داده‌ها برای مقایسه عملکرد تحصیلی.
+
+### ۵. مدیریت اهداف و پروژه‌ها (Two-Tier Projects & Goals)
+* **پایش پیشرفت گام‌به‌گام (Burn-up Tracking):** تعریف اهداف با واحدهای تستی، زمانی یا صفحات کتاب همراه با تعیین مهلت و بازخوردهای سرعت حرکت (`Ahead`, `On Track`, `Behind`).
+* **چک‌لیست پروژه‌ها:** طبقه‌بندی وظایف بر مبنای ۴ اولویت کم، متوسط، بالا و فوری.
+
+### ۶. سامانه چندزبانه و تقویم سه‌گانه
+* بومی‌سازی ۴ زبانه کامل تایپ‌اسکریپتی بدون رشته‌های هاردکدشده: فارسی، انگلیسی، عربی و اسپانیایی.
+* پشتیبانی از تقویم جلالی، میلادی و هجری قمری همراه با تنظیم آفست روزانه برای همگام‌سازی با رویت هلال ماه.
 
 ---
 
-## 🚀 راهنمای نصب و راه‌اندازی (Installation & Quick Start)
+## ۳. پیش‌نیازهای نصب و توسعه
 
-### پیش‌نیازها
-- **Node.js** نسخه `18.17` یا بالاتر (پیشنهاد: نسخه `20 LTS`)
-- **pnpm** (پیشنهادی) یا `npm`
-- ابزارهای کامپایل بومی (در صورت نیاز برای بیلد شدن پکیج `better-sqlite3` روی سیستم‌عامل شما)
+* **سیستم‌عامل:** Windows 10/11 x64
+* **کامپایلر Rust:** تارگت `x86_64-pc-windows-msvc` (از طریق `rustup`)
+* **ابزارهای ساخت C++ مایکروسافت:** نصب کامپوننت `Desktop development with C++` به همراه `MSVC v143` و `Windows 10/11 SDK`.
+* **محیط Node.js و پکیج منیجر pnpm:** نسخه Node 18+ و pnpm 9+.
 
-### ۱. دریافت مخزن (Clone)
+### دستورات کامپایل و بیلد نهایی:
 ```bash
-git clone https://github.com/Abolfazl-Afkhami/Daymark.git
-cd Daymark
-```
-
-### ۲. نصب وابستگی‌ها
-```bash
+# نصب پکیج‌ها در ریشه و پوشه نرم‌افزار
 pnpm install
-```
-*(اگر از npm استفاده می‌کنید: `npm install`)*
 
-### ۳. مقداردهی اولیه پایگاه‌داده (Database Seed)
-برای ایجاد فایل دیتابیس SQLite، ساخت جداول و افزودن ۴ دسته‌بندی پایه زندگی (مطالعات تحصیلی، هوش مصنوعی، برنامه‌نویسی، رشد فردی):
-```bash
-node scripts/seed.js
-```
+# اجرای تست‌های واحد ۶ گانه
+pnpm --dir v3.16.3 vitest run
 
-### ۴. اجرای سرور توسعه (Development)
-```bash
-pnpm dev
-```
-سپس مرورگر خود را باز کرده و به آدرس `http://localhost:3000` بروید.
+# بررسی صحت تایپ‌ها
+pnpm --dir v3.16.3 tsc --noEmit
 
-### ۵. بیلد نسخه پروداکشن (Production Build)
-برای استفاده روزمره با حداکثر سرعت و بدون سربار محیط توسعه:
-```bash
-pnpm build
-pnpm start
-```
-
-### ۶. اجرای تست‌های واحد (Unit Tests)
-برای اطمینان از صحت عملکرد موتور استریک، تقویم، الگوریتم SM-2 و تشخیص تداخل جلسات:
-```bash
-pnpm test
+# کامپایل خروجی اجرایی و نصاب ویندوز
+pnpm --dir v3.16.3 tauri build
 ```
 
 ---
 
-## 📖 راهنمای استفاده روزمره (Workflow Guide)
+# 🇬🇧 English - Comprehensive Engineering Documentation
 
-1. **شروع روز با `/today` (میز فرمان):**
-   - هر روز را با صفحه Today شروع کنید. اگر روز قبل فراموش کرده باشید عادت‌هایتان را ثبت کنید، بنر Retroactive Gap بالای صفحه ظاهر می‌شود تا وضعیت روزهای جاافتاده را مشخص کنید.
-   - عادت‌های روزانه خود را تیک بزنید یا مقدار کمّی آنها را وارد کنید.
+## 1. Architectural Overview & Core Principles
 
-2. **ثبت جلسات کار عمیق در `/focus`:**
-   - پیش از شروع مطالعه یا کدنویسی، وارد بخش Focus شوید، هدف یا پروژه مرتبط را انتخاب کنید و تایمر را بزنید. پس از پایان جلسه، زمان کار شما ثبت شده و پیشرفت هدف مربوطه به‌روزرسانی می‌شود.
+**Daymark** is a local-first, privacy-engineered personal operating system designed for deep work telemetry, habit tracking, multi-tier project execution, and algorithmic knowledge retention. Version **v3.16.3** represents a full-scale native rewrite targeting the **Tauri v2** framework coupled with an optimized **Rust (MSVC)** backend.
 
-3. **مرور علمی و ثبت تست در `/vault`:**
-   - فلش‌کارت‌های درسی یا فنی خود را در بخش Spaced Repetition مرور کنید تا الگوریتم SM-2 زمان مرور بعدی را بر اساس تسلط شما تنظیم کند.
-   - پس از هر نوبت تست‌زنی یا آزمون آزمایشی، تعداد صحیح، غلط و نزده را در بخش Exam & Practice Manager ثبت کنید تا درصد دقیق (با نمره منفی) و روند پیشرفتتان محاسبه شود.
-
-4. **استفاده از پالت دستورات سریع (`Ctrl + K` یا `⌘ + K`):**
-   - در هر جای برنامه، کلیدهای `Ctrl + K` (در مک `⌘ + K`) را فشار دهید تا بدون نیاز به ماوس بین صفحات جابه‌جا شوید، تم برنامه را عوض کنید یا دستورات سریع را اجرا کنید.
-
-5. **پشتیبان‌گیری منظم در `/settings`:**
-   - از بخش Settings > Backup & Restore می‌توانید در هر لحظه یک فایل پشتیبان JSON از تمام داده‌های خود دانلود کنید و در سیستم یا فضای ابری شخصی‌تان نگه دارید.
+### Engineering Tenets:
+1. **Local-First Sovereign Storage:** Absolute zero cloud lock-in. Daymark operates entirely on the local device, persisting all transactional data to `%APPDATA%\com.daymark.app\daymark.db`.
+2. **Zero Telemetry & Private Computing:** No external phone-home requests, no analytics collection, and zero third-party dependencies during runtime.
+3. **Robust WAL Concurrency:** Integrated SQLite compiled directly into the binary with `PRAGMA journal_mode = WAL`, `PRAGMA synchronous = NORMAL`, and `busy_timeout = 5000` to eliminate database deadlocks, handle multi-threaded queries reliably, and ensure transaction durability.
+4. **Decoupled Temporal Layer:** Strict normalization of dates using `ISO 8601` (`YYYY-MM-DD`) at the persistence layer, while abstracting formatters dynamically across Persian (Jalali), Gregorian, and Hijri calendars.
 
 ---
 
-## 📂 ساختار معماری پروژه (Project Structure)
+## 2. Technical Subsystems & Feature Breakdown
 
-پروژه بر اساس معماری Modular Monolith با تفکیک دقیق منطق دامنه (`domain`) از لایه کاربرد (`application`) و رابط کاربری (`components` / `app`) طراحی شده است:
+### 1. Today Mission Control
+* **Continuity Strip:** Real-time bi-temporal evaluation of active habits, cumulative focus metrics, and uninterrupted streaks.
+* **Retroactive Gap Detector:** Deterministic calendar-scanning algorithm that identifies unlogged historic days (`gap-detector`) and offers friction-free retroactive logging or legitimate exemptions (`Skip`) to safeguard user consistency.
+* **Quick Launchpad:** Single-click zero-latency dispatchers for focus timers, practice session logs, exam score entries, and mathematical formulas.
 
-```text
+### 2. Habit Telemetry & Streak Resilience
+* **Dual Execution Models:** Native handling of `BINARY` (Boolean completion) and `QUANTITATIVE` (target value with dynamic units, e.g., pages, test problems, hours).
+* **Streak Exemption Protocol:** Allows flagging planned rest days, illness, or travel as `SKIPPED`, preventing punitive chain breakage while preserving audit integrity.
+* **Algorithmic Recurrence:** Daily scheduling or weekday-constrained recurrence filters.
+
+### 3. Deep Focus & Active Break System
+* **Bimodal Time Telemetry:** High-precision Pomodoro countdown and forward stopwatch modes backed by system tray and window-to-front triggers.
+* **Active Break Protocol:** 4-stage cognitive decompression sequence (Physiological sigh, isometric posture correction, intention resetting) designed to curb dopamine hijacking between study blocks.
+* **Atomic Linkage:** Seamlessly attributes session durations to active projects and milestones, automatically incrementing quantitative targets upon session persistence.
+* **Synthesized Audio:** Offline procedural White Noise and Brown Noise generator powered directly by the Web Audio API without network dependencies.
+
+### 4. Knowledge Vault & SM-2 Spaced Repetition (SRS)
+* **SuperMemo-2 SRS Algorithm:** Mathematically schedules interval repetitions based on ease factors, review repetition count, and recall quality score (0 to 5) via `study-engine.ts`.
+* **Standardized Examination Telemetry:** Records mock exam results across educational institutes (Ghalamchi, Maze, Classino, etc.), accounts for standard negative-marking penalties, and computes normalized percentiles and institute-ceiling metrics (`taraz`).
+
+### 5. Multi-Tier Projects & Milestone Tracking
+* **Burn-up Trajectory:** Quantifiable milestones tracking numerical indicators against concrete deadlines, computing dynamic progress pacing states (`Ahead`, `On Track`, `Behind`).
+* **Hierarchical Task Checklists:** Project deliverables sorted into 4 strict priority queues: `LOW`, `MEDIUM`, `HIGH`, and `URGENT`.
+
+### 6. 4-Language Localization Matrix & Triple Calendar
+* 100% typed internationalization engine supporting English (`en`), Persian (`fa`), Arabic (`ar`), and Spanish (`es`) with zero unlocalized hardcoded strings.
+* First-class triple-calendar support (Gregorian, Jalali, and lunar Hijri with manual offset calibration).
+
+---
+
+## 3. Development & Build Pipeline
+
+* **Operating System:** Windows 10/11 x64
+* **Rust Toolchain:** Target `x86_64-pc-windows-msvc` (installed via `rustup`)
+* **Microsoft C++ Build Tools:** `Desktop development with C++` containing `MSVC v143` and `Windows 10/11 SDK`.
+* **Node.js & pnpm:** Node.js 18+ and pnpm 9+.
+
+### Build Commands:
+```bash
+# Install workspace dependencies
+pnpm install
+
+# Run comprehensive test suite (21 unit tests)
+pnpm --dir v3.16.3 vitest run
+
+# Run strict TypeScript compiler verification
+pnpm --dir v3.16.3 tsc --noEmit
+
+# Compile production standalone binary & NSIS setup installer
+pnpm --dir v3.16.3 tauri build
+```
+
+---
+
+# 🇸🇦 العربية - التوثيق الهندسي الشامل
+
+## ١. المعمارية الهندسية وفلسفة التصميم
+
+نظام **Daymark** هو بيئة عمل مكتبية متكاملة ومصممة خصيصاً للعمل الفردي المستقل، تهدف إلى إدارة الانضباط الشخصي، وجلسات التركيز العميق (Deep Work)، ورصد العادات اليومية، وإدارة المشاريع الهندسية وترسيخ المعرفة العلمية. تم بناء الإصدار **v3.16.3** كلياً باستخدام إطار عمل **Tauri v2** ونواة محرك الأداء العالي **Rust (MSVC)**.
+
+### المبادئ الهندسية الأساسية:
+1. **أولوية التخزين المحلي (Local-First):** لا حاجة للاتصال بسحابة خارجية أو خوادم وسيطة. يتم حفظ قاعدة البيانات بالكامل على جهاز المستخدم في `%APPDATA%\com.daymark.app\daymark.db`.
+2. **انعدام التتبع والخصوصية المطلقة (Zero-Telemetry):** حماية كاملة بنسبة 100% للبيانات الشخصية دون أي إرسال تتبعي للخارج.
+3. **تزامن WAL في SQLite:** تطبيق أوامر `PRAGMA journal_mode = WAL`، `PRAGMA synchronous = NORMAL` مع تعيين مهلة `busy_timeout = 5000` لضمان سرعة المعالجة الفائقة ومنع قفل الجداول أو انهيار المعاملات تحت الضغط.
+4. **تجريد البعد الزمني:** تخزين التواريخ المدنية وفق معيار `ISO 8601` الموحد، مع توفير واجهات مرنة للتحويل اللحظي بين التقويم الهجري الشمسي، والميلادي، والهجري القمري.
+
+---
+
+## ٢. الأنظمة الفرعية والخصائص التقنية
+
+### ١. لوحة القيادة اليومية (Today Mission Control)
+* **شريط الاستمرارية:** متابعة فورية لمعدلات إنجاز العادات وساعات التركيز وسلاسل الالتزام المتصلة.
+* **كاشف الفجوات الزمنية:** خوارزمية ذكية لمسح الأيام السابقة غير المسجلة مع إتاحة التسجيل بأثر رجعي أو التخطي المصرح به لحماية سلاسل الإنجاز.
+* **منصة الإطلاق السريع:** بدء مؤقت التركيز بنقرة واحدة، وتسجيل المسائل المحلولة، وإدراج بطاقات درجات الاختبارات.
+
+### ٢. محرك قياس العادات اليومية
+* **نماذج العادات:** دعم العادات الثنائية (`BINARY` - نعم/لا) والكمية (`QUANTITATIVE` - ذات مقادير ووحدات قياس قابلة للتخصيص).
+* **نظام التخطي المعتمد:** إمكانية وسم أيام الراحة أو المرض بحالة `SKIPPED` دون كسر سلسلة الأيام المتتالية.
+
+### ٣. مؤقت التركيز العميق وبروتوكول الاستراحة النشطة
+* **مؤقت ثنائي:** دعم ساعة الإيقاف ومؤقت بومودورو مع استدعاء نافذة البرنامج للأمام عند انتهاء الجلسة.
+* **بروتوكول الاستراحة النشطة (Active Break):** نظام استراحة مكوّن من 4 مراحل يهدف إلى تجنب المشتتات واستعادة التركيز الذهني.
+* **تكامل اتميكي:** ربط أوقات الدراسة بالأهداف والمشاريع تلقائياً.
+* **مولد الضوضاء الصوتية:** إنتاج أصوات الضوضاء البيضاء والبنية داخلياً عبر Web Audio API دون ملفات صوتية خارجية.
+
+### ٤. بنك المعرفة والتكرار المتباعد SM-2
+* **خوارزمية SuperMemo-2:** جدولة آلية لبطاقات المراجعة وفق معايير جودة الاسترجاع وعامل السهولة.
+* **إدارة درجات الاختبارات:** تسجيل نتائج الاختبارات، وحساب النسب المئوية مع تطبيق درجات الخصم على الإجابات الخاطئة، وتوحيد التراز الأكاديمي.
+
+### ٥. إدارة المشاريع والأهداف ثنائية المستوى
+* **متابعة إنجاز الأهداف:** مؤشرات دقيقة للتقدم مع تحديد المهل الزمنية وحساب وتيرة الإنجاز (`متقدم`، `في المسار`، `متأخر`).
+* **قوائم مهام المشاريع:** تصنيف المهام بحسب الأولويات: منخفضة، متوسطة، عالية، وعاجلة.
+
+### ٦. نظام التوطين والتقويم الثلاثي
+* دعم كامل للغات الأربع: العربية، الفارسية، الإنجليزية، والإسبانية مع ضبط اتجاه النصوص (RTL/LTR).
+* دعم شامل للتقويم الميلادي والشمسي والهجري القمري مع إمكانية تعديل فرق الأيام.
+
+---
+
+## ٣. متطلبات التشغيل والأوامر البرمجية
+
+* **نظام التشغيل:** Windows 10/11 x64
+* **بيئة Rust:** المنصة المستهدفة `x86_64-pc-windows-msvc`.
+* **أدوات تطوير C++ من مايكروسوفت:** حزمة `Desktop development with C++` متضمنة `MSVC v143`.
+* **بيئة Node.js و pnpm:** الإصدار 18 فما فوق.
+
+```bash
+# تثبيت التبعيات البرمجية
+pnpm install
+
+# تشغيل الاختبارات الآلية (21 اختباراً)
+pnpm --dir v3.16.3 vitest run
+
+# التحقق من سلامة الأنماط
+pnpm --dir v3.16.3 tsc --noEmit
+
+# بناء الحزمة النهائية وملف التثبيت لنظام ويندوز
+pnpm --dir v3.16.3 tauri build
+```
+
+---
+
+# 🇪🇸 Español - Documentación Técnica Integral
+
+## 1. Visión General de la Arquitectura y Principios de Diseño
+
+**Daymark** es un sistema operativo de escritorio de alto rendimiento diseñado para la autodisciplina, el trabajo profundo (Deep Work), el monitoreo de hábitos, el seguimiento de proyectos de ingeniería y la retención algorítmica del conocimiento. La versión **v3.16.3** representa una reescritura nativa completa basada en **Tauri v2** y un núcleo robusto compilado en **Rust (MSVC)**.
+
+### Principios Fundamentales:
+1. **Prioridad Local (Local-First):** Sin dependencia de la nube ni suscripciones forzosas. La base de datos reside localmente en `%APPDATA%\com.daymark.app\daymark.db`.
+2. **Cero Telemetría y Máxima Privacidad:** 100% privado y seguro. Ningún dato analítico ni registro de usuario abandona el dispositivo local.
+3. **Concurrencia SQLite WAL:** Configuración automática de `PRAGMA journal_mode = WAL`, `PRAGMA synchronous = NORMAL` y control de colas con `busy_timeout = 5000` para garantizar transacciones atómicas de ultra baja latencia sin bloqueos de tabla.
+4. **Capa Temporal Desacoplada:** Normalización estricta de fechas según la norma `ISO 8601` en base de datos, con convertidores en tiempo real a calendarios Gregoriano, Persa (Jalali) e Hijri.
+
+---
+
+## 2. Subsistemas Técnicos y Módulos
+
+### 1. Panel de Control Diario (Today Mission Control)
+* **Banda de Continuidad:** Visualización en tiempo real del cumplimiento de hábitos, métricas de concentración y mantenimiento de rachas consecutivas.
+* **Detector de Brechas Históricas:** Escaneo algorítmico de días no registrados (`gap-detector`) con opción de registro retroactivo o exención justificada (`Skip`) para preservar la motivación.
+* **Lanzador Rápido:** Inicio inmediato del temporizador de concentración, registro de ejercicios resueltos, reporte de exámenes y fórmulas conceptuales.
+
+### 2. Motor de Telemetría de Hábitos
+* **Modelos Flexibles:** Hábitos binarios (`BINARY` - completado/no) y cuantitativos (`QUANTITATIVE` - con valores numéricos y unidades configurables).
+* **Protocolo de Exención (Skip):** Posibilidad de marcar días de descanso, enfermedad o viajes sin penalizar ni romper la racha acumulada.
+
+### 3. Sala de Enfoque Profundo y Descanso Activo
+* **Temporizador Dual:** Cronómetro continuo y temporizador regresivo estilo Pomodoro con notificación al frente de la ventana al finalizar.
+* **Protocolo de Descanso Activo:** Secuencia guiada de 4 fases (respiración fisiológica, corrección postural y reajuste de intenciones) para evitar la dispersión mental.
+* **Vinculación Atómica:** Acumulación automática del tiempo de estudio en los proyectos y metas correspondientes.
+* **Generador de Audio Procedural:** Emisión local de ruido blanco y marrón utilizando la Web Audio API nativa sin requerir archivos externos.
+
+### 4. Bóveda de Conocimiento y Repetición Espaciada SM-2
+* **Algoritmo SuperMemo-2 (SRS):** Cálculo automatizado de intervalos de revisión para tarjetas de estudio según el factor de facilidad y la calificación obtenida (0 a 5).
+* **Telemetría de Exámenes:** Registro de simulacros, cálculo preciso de porcentajes con deducción por respuestas incorrectas y normalización de puntajes estándar (`taraz`).
+
+### 5. Proyectos y Metas en Dos Niveles
+* **Monitoreo de Metas (Burn-up):** Puntos de control cuantificables con cálculo de ritmo de avance (`Adelantado`, `En ritmo`, `Retrasado`).
+* **Listas de Tareas para Proyectos:** Organización en 4 niveles de prioridad: Baja, Media, Alta y Urgente.
+
+### 6. Matriz de Internacionalización y Calendario Triple
+* Interfaz completamente traducida sin textos fijos a 4 idiomas: Español, Inglés, Persa y Árabe (con adaptación RTL/LTR).
+* Compatibilidad completa con calendarios Gregoriano, Persa e Hijri (con ajuste de desfase lunar).
+
+---
+
+## 3. Guía de Compilación e Instalación
+
+* **Sistema Operativo:** Windows 10/11 x64
+* **Cadena de herramientas Rust:** Target `x86_64-pc-windows-msvc` (mediante `rustup`)
+* **Herramientas de compilación C++ de Microsoft:** Carga de trabajo `Desktop development with C++` con `MSVC v143` y `Windows 10/11 SDK`.
+* **Node.js y gestor pnpm:** Node.js 18+ y pnpm 9+.
+
+```bash
+# Instalar dependencias del proyecto
+pnpm install
+
+# Ejecutar la suite de pruebas unitarias (21 tests)
+pnpm --dir v3.16.3 vitest run
+
+# Validar el tipado con TypeScript
+pnpm --dir v3.16.3 tsc --noEmit
+
+# Compilar los ejecutables de producción (.exe e instalador NSIS)
+pnpm --dir v3.16.3 tauri build
+```
+
+---
+
+## 📁 ساختار پوشه‌های مهندسی پروژه (Directory Map)
+
+```
 Daymark/
-├── scripts/
-│   └── seed.js                # اسکریپت ساخت جداول و مقداردهی اولیه دیتابیس
-├── src/
-│   ├── app/                   # مسیریابی Next.js App Router
-│   │   ├── (dashboard)/       # صفحات اصلی داشبورد
-│   │   │   ├── today/         # میز فرمان روزانه (Mission Control)
-│   │   │   ├── habits/        # مدیریت و جزئیات عادت‌ها
-│   │   │   ├── focus/         # تایمر تمرکز و تاریخچه جلسات
-│   │   │   ├── goals/         # مدیریت اهداف کلان و خرد
-│   │   │   ├── projects/      # مدیریت پروژه‌ها و چک‌لیست تسک‌ها
-│   │   │   ├── vault/         # خزانه دانش، فلش‌کارت‌های SM-2 و مدیریت آزمون
-│   │   │   ├── analytics/     # نقشه حرارتی و نمودارهای تحلیلی
-│   │   │   └── settings/      # تنظیمات تم، زبان، تقویم، دسته‌بندی و پشتیبان‌گیری
-│   │   └── api/
-│   │       ├── backup/route.ts # اندپوینت خروجی گرفتن از کل دیتابیس (JSON)
-│   │       └── restore/route.ts # اندپوینت بازیابی ایمن با اعتبارسنجی Zod
-│   ├── domain/                # هسته منطق دامنه (Pure TypeScript - بدون وابستگی به UI/DB)
-│   │   ├── __tests__/domain.test.ts # تست‌های واحد منطق دامنه (Vitest)
-│   │   ├── analytics/metrics.ts # محاسبات متریک‌های بهره‌وری و امتیازدهی
-│   │   ├── calendar/          # منطق Civil Date و تبدیل تقویم جلالی/میلادی
-│   │   ├── category/constants.ts # ثوابت دسته‌بندی‌های پایه
-│   │   ├── cli/command-parser.ts # پارسر دستورات متنی سریع در Command Palette
-│   │   ├── habits/            # موتور محاسبه استریک، تکرارپذیری و تکمیل عادت
-│   │   ├── sessions/overlap.ts # الگوریتم تشخیص همپوشانی زمانی جلسات تمرکز
-│   │   └── study/study-engine.ts # الگوریتم مرور با فاصله SM-2 و محاسبات درصد آزمون
-│   ├── application/           # لایه سرویس‌ها و Next.js Server Actions
-│   │   ├── actions/           # اکشن‌های سرور (Habits, Goals, Projects, Vault, Delete...)
-│   │   └── services/          # سرویس‌های کاربردی (Gap Detector, Backup, Study...)
-│   ├── db/                    # لایه داده و پایگاه‌داده
-│   │   ├── client.ts          # اتصال Singleton به SQLite با فعال‌سازی WAL Mode
-│   │   ├── schema.ts          # تعریف جداول در Drizzle ORM
-│   │   ├── schema.sql         # اسکیمای خام SQL
-│   │   └── seed.sql           # داده‌های پایه اولیه
-│   ├── components/            # کامپوننت‌های ماژولار رابط کاربری
-│   └── lib/                   # ابزارهای جانبی (i18n، تقویم، صدا، تم، اعتبارسنجی Zod)
-├── SPECIFICATION.md           # سند کامل مشخصات فنی و مدل‌های ریاضی سیستم
-├── vitest.config.ts           # پیکربندی تست‌های واحد
-└── package.json
+├── v3.16.3/
+│   ├── src-tauri/                     # کدهای هسته Rust و تنظیمات باینری Tauri
+│   │   ├── src/
+│   │   │   ├── db.rs                  # راه‌اندازی SQLite، اتصالات و مایگریشن بومی WAL
+│   │   │   ├── lib.rs                 # رجیستری دستورات IPC و هندلرهای دیتابیس
+│   │   │   └── main.rs                # نقطه ورود فایل باینری ویندوز
+│   │   ├── Cargo.toml                 # وابستگی‌های Rust (rusqlite, tauri v2, serde, etc.)
+│   │   └── tauri.conf.json            # تنظیمات پنجره، نام برنامه (Daymark) و باندلر NSIS
+│   ├── src/
+│   │   ├── application/               # لایه اکشن‌ها و سرویس‌های تراکنشی دیتابیس
+│   │   ├── components/                # کامپوننت‌های ماژولار UI، مودال‌ها و نمودارها
+│   │   ├── db/                        # کلاینت پراکسی IPC دیتابیس و اسکیمای Drizzle
+│   │   ├── domain/                    # منطق خالص تجاری (الگوریتم SM-2، عادات، تقویم و ۵۰ نقل‌قول)
+│   │   ├── lib/                       # سیستم بومی‌سازی ۴زبانه، تم‌ها، اعتبارسنجی و صوت
+│   │   ├── views/                     # صفحات اصلی (Today, Focus, Vault, Habits, Goals, Projects, Analytics, Settings)
+│   │   └── tests/                     # سوئیت ۲۱ تست واحد Vitest
+│   ├── index.html                     # نقطه ورود وب کلاینت
+│   ├── package.json                   # نسخه 3.16.3 و وابستگی‌های React/TypeScript
+│   └── vite.config.ts                 # پیکربندی بهینه Vite
+├── LICENSE                            # پروانه نرم‌افزاری MIT
+└── README.md                          # مستندات جامع مهندسی ۴ زبانه
 ```
 
 ---
 
-## 🇺🇸 English Documentation
+## 🛡️ بازیابی اطلاعات و امنیت (Data Disaster Recovery)
 
-### Overview
-**Daymark** is a single-user, local-first personal time-telemetry, habit-tracking, and knowledge management dashboard built to measure deep work, academic studies, and software engineering execution.
-
-Instead of relying on cloud-hosted SaaS tools with high latency and fragmented workflows, Daymark runs locally on top of Next.js 14 (App Router) and an embedded SQLite database configured in Write-Ahead Logging (WAL) mode. It is designed with a clean Modular Monolith architecture where core domain rules (streak math, timezone-agnostic civil dates, SM-2 spaced repetition, exam scoring, and session overlap detection) are strictly decoupled from the UI and persistence layers.
-
-### Key Engineering Highlights
-- **Pure Domain Layer (`src/domain/`):** Deterministic business logic written in strict TypeScript (`noUncheckedIndexedAccess`), unit-tested with Vitest.
-- **Civil Date & Dual-Calendar Engine:** Prevents timezone drift across habit logs by storing canonical `YYYY-MM-DD` civil dates while supporting instant runtime switching between Gregorian and Jalali (Solar Hijri) calendars with native custom date pickers.
-- **Retroactive Gap Detection (`gap-detector.ts`):** Automatically detects unlogged historical days and surfaces a mission-control banner on `/today`, allowing retroactive logging or explicit streak exemptions (`Skipped`) without corrupting streak continuity.
-- **Atomic Focus Telemetry:** Deep work sessions logged via the `FocusTimer` synchronize atomically with linked Goals and Projects, preventing overlapping session intervals (`overlap.ts`).
-- **Knowledge Vault & SM-2 Study Engine (`study-engine.ts`):** Built-in SuperMemo-2 (SM-2) spaced repetition flashcard scheduler alongside a multi-subject mock exam and practice test analyzer (supporting negative-marking percentage calculations).
-- **Zero-FOUC Multi-Theme Architecture:** Supports multiple visual themes (Light, Dark, Sepia, OLED) injected prior to hydration, alongside full bidirectional layout (RTL for Persian / LTR for English) and an OS-aware Command Palette (`Ctrl+K` / `⌘K`).
-- **Validated Data Portability:** Full database export and atomic restore via `/api/backup` and `/api/restore`, guarded by strict Zod schema validation and relational safe-deletion handlers (`delete-actions.ts`).
-
-### Quick Start (English)
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/Abolfazl-Afkhami/Daymark.git
-cd Daymark
-
-# 2. Install dependencies
-pnpm install
-
-# 3. Initialize & seed the local SQLite database
-node scripts/seed.js
-
-# 4. Run the development server
-pnpm dev
-
-# 5. Run domain unit tests
-pnpm test
-```
-
-For deep architectural specifications, database schemas, and formal streak rules, see [SPECIFICATION.md](./SPECIFICATION.md).
+* **خروجی چندفرمت:** تهیه پشتیبان کامل از دیتابیس در قالب فایل اصلی SQLite (`.db`)، اکسل چندبرگی بومی (`.xlsx`)، فرمت استاندارد `JSON v2` و فایل‌های جدولی `CSV` با انکودینگ UTF-8 BOM.
+* **اعتبارسنجی یکپارچگی پشتیبان:** بررسی هش و Checksum با الگوریتم SHA-256 جهت جلوگیری از بازیابی فایل‌های خراب یا دستکاری‌شده.
 
 ---
 
-## 📄 License
-Released under the [MIT License](./LICENSE). Engineered by [Abolfazl Afkhami](www.linkedin.com/in/abolfazl-afkhami).
+## 👨‍💻 سازنده و ارتباط با توسعه‌دهنده (Author & Developer)
+
+طراحی، مهندسی و پیاده‌سازی توسط **ابوالفضل افخمی (Abolfazl Afkhami)**:
+
+* 🌐 **GitHub:** [https://github.com/Abolfazl-Afkhami](https://github.com/Abolfazl-Afkhami)
+* ✈️ **Telegram:** [https://t.me/Afkhami_AI](https://t.me/Afkhami_AI)
+* 💼 **LinkedIn:** [https://linkedin.com/in/abolfazl-afkhami](https://linkedin.com/in/abolfazl-afkhami)
+
+---
+
+## 📜 پروانه نرم‌افزار (License)
+
+این پروژه تحت پروانه متن‌باز **[MIT License](./LICENSE)** منتشر شده است. استفاده، تکثیر، شخصی‌سازی و توزیع آن با حفظ حق نشر سازنده آزاد است.
