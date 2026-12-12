@@ -1,221 +1,118 @@
 <div align="center">
 
-# Daymark ⏱️
-### High-Performance Local-First Desktop OS for Deep Work, Habit Tracking & Knowledge Retention
+# Daymark
 
-[![Release v3.16.3](https://img.shields.io/badge/Download_Release-v3.16.3-2563EB.svg?style=for-the-badge&logo=windows)](https://github.com/Abolfazl-Afkhami/Daymark/releases/tag/v3.16.3)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(64--bit)-0078D6.svg?style=for-the-badge&logo=windows)](https://github.com/Abolfazl-Afkhami/Daymark/releases/tag/v3.16.3)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
-[![Local-First](https://img.shields.io/badge/Privacy-100%25%20Offline%20Local--First-10B981.svg?style=for-the-badge)](https://github.com/Abolfazl-Afkhami/Daymark)
+### Local-First Desktop OS for Deep Work, Habit Engineering & Knowledge Retention
+
+[![Latest Release](https://img.shields.io/github/v/release/Abolfazl-Afkhami/Daymark?label=Latest%20Release&style=for-the-badge&color=2563EB)](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest)
+[![Platform](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-0F172A?style=for-the-badge)](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest)
+[![Languages](https://img.shields.io/badge/i18n-FA%20%7C%20EN%20%7C%20AR%20%7C%20ES%20(RTL%2FLTR)-7C3AED?style=for-the-badge)](#4-language-i18n--bundled-multi-script-typography)
+[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline%20Local--First-059669?style=for-the-badge)](#whats-new-in-v400)
+[![Stack](https://img.shields.io/badge/Stack-Tauri%20v2%20%C2%B7%20Rust%20%C2%B7%20React%2018%20%C2%B7%20SQLite-EA580C?style=for-the-badge)](#local-development--building-from-source)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](./LICENSE)
 
 <br/>
 
-### ⬇️ دانلود مستقیم و اجرای آنی نرم‌افزار / Direct Download & Instant Run (v3.16.3)
-
-نرم‌افزار کاملاً مستقل، کامپایل‌شده و بدون نیاز به نصب هیچ‌گونه پیش‌نیاز، فریم‌ورک یا نرم‌افزار جانبی است:
-
-| نوع فایل (Package Type) | پیوند دانلود مستقیم (Direct Link) | توضیحات |
-| :--- | :--- | :--- |
-| **نسخه نصاب خودکار (Installer)** *(پیشنهادی)* | [**Daymark_3.16.3_x64-setup.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/Daymark_3.16.3_x64-setup.exe) | نصب خودکار، ایجاد میانبر دسکتاپ و مدیریت کامل برنامه (حجم: ۳.۴۶ مگابایت) |
-| **نسخه پرتابل مستقل (Standalone Portable)** | [**daymark.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/daymark.exe) | اجرای آنی با دو بار کلیک بدون نیاز به نصب — مناسب فلش‌مموری و سیستم‌های دانشگاهی |
-
----
-
-### [🇮🇷 فارسی](#-راهنمای-کاربری-و-فنی-فارسی) | [🇬🇧 English](#-english-user--engineering-guide) | [🇸🇦 العربية](#-دليل-المستخدم-والتوثيق-الهندسي-بالعربية) | [🇪🇸 Español](#-guía-de-usuario-y-especificaciones-en-español)
-
----
+**[Download Daymark v4.0.0 (All Platforms)](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest)**
 
 </div>
 
-# 🇮🇷 راهنمای کاربری و فنی (فارسی)
+---
 
-## ۱. نصب و اجرای آنی (بدون هیچ‌گونه پیش‌نیاز)
+## Direct Download (6 Cross-Platform Targets)
 
-نرم‌افزار **Daymark نسخه ۳.۱۶.۳** به‌صورت یک باینری فوق‌سریع و بومی ویندوز کامپایل شده است. **شما برای استفاده از این برنامه به هیچ ابزار توسعه، پایتون، نودجی‌اس یا تنظیمات سیستمی نیاز ندارید.**
+Pre-compiled native installers and standalone binaries are published on the [**Latest GitHub Release**](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) — zero runtime dependencies (no Node.js, Python, or database setup required). Every release ships with a combined `SHA256SUMS.txt` checksum manifest.
 
-* **روش اول (نصاب ویندوز - پیشنهادی):** فایل `Daymark_3.16.3_x64-setup.exe` را دانلود و باز کنید. ظرف ۳ ثانیه نصب شده و آیکون آن روی دسکتاپ قرار می‌گیرد.
-* **روش دوم (پرتابل بدون نصب):** فایل `daymark.exe` را دانلود کرده و مستقیماً با دو بار کلیک اجرا کنید؛ تمام اطلاعات، دیتابیس و تنظیمات شما به‌صورت محلی روی سیستم در امنیت کامل ذخیره می‌شوند.
+| Platform | Architecture | Rust Target | Release Artifacts | Download |
+| :--- | :--- | :--- | :--- | :--- |
+| **macOS** | Apple Silicon (`arm64`) | `aarch64-apple-darwin` | `.dmg` installer & `.app.tar.gz` bundle | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
+| **macOS** | Intel (`x64`) | `x86_64-apple-darwin` | `.dmg` installer & `.app.tar.gz` bundle | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
+| **Windows** | 64-bit (`x64`) | `x86_64-pc-windows-msvc` | NSIS `_setup.exe` & standalone `_portable.exe` | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
+| **Windows** | ARM64 (`arm64`) | `aarch64-pc-windows-msvc` | NSIS `_setup.exe` & standalone `_portable.exe` | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
+| **Linux** | 64-bit (`x64`) | `x86_64-unknown-linux-gnu` | `.deb`, `.AppImage` & native binary | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
+| **Linux** | ARM64 (`arm64`) | `aarch64-unknown-linux-gnu` | `.deb`, `.AppImage` & native binary | [Releases](https://github.com/Abolfazl-Afkhami/Daymark/releases/latest) |
 
 ---
 
-## ۲. چیستی Daymark و چرا به آن نیاز دارید؟
+## What's New in v4.0.0
 
-Daymark یک سیستم‌عامل جامع برای مدیریت زمان، انضباط شخصی، تثبیت مفاهیم تحصیلی و پیشبرد پروژه‌ها است که ویژه دانش‌پژوهان، کنکوری‌ها، دانشجویان علوم پایه و مهندسان طراحی شده است:
+Daymark **v4.0.0** is a ground-up architectural rewrite in [`v4.0.0/`](./v4.0.0), built around strict modularity, offline reliability, expressive typography, and zero visual friction:
 
-* 🛡️ **۱۰۰٪ آفلاین و امنیت مطلق (Local-First):** هیچ داده‌ای از سیستم شما به سرور خارجی یا کلود ارسال نمی‌شود؛ هیچ اتصال اینترنتی الزامی نیست و تمام داده‌ها در مسیر استاندارد سیستم (`%APPDATA%\com.daymark.app\daymark.db`) ذخیره می‌گردند.
-* ⏱️ **اتاق تمرکز و مهار حواس‌پرتی:** تایمر پومودورو و کرونومتر کار عمیق همراه با پروتکل استراحت فعال ۴ مرحله‌ای و نویزهای صوتی متمرکزکننده (White Noise و Brown Noise).
-* 🔄 **مهندسی عادت‌ها با محافظ استریک:** پشتیبانی از عادات مقداری (مثل مطالعه ۴۰ صفحه یا حل ۵۰ تست) و عادات بولین، با امکان زدن مرخصی موجه (`Skip`) بدون شکسته شدن ناعادلانه زنجیره روزهای متوالی.
-* 🧠 **جعبه لایتنر هوشمند (SM-2 SRS):** فلش‌کارت فرمول‌ها و مفاهیم کلیدی با زمان‌بندی علمی مرور بر اساس الگوریتم دقیق SuperMemo-2.
-* 📊 **تحلیل آزمون‌ها و تراز:** ثبت درصدهای آزمون‌های آزمایشی، محاسبه دقیق نمره منفی، و نرمال‌سازی تراز مؤسسات (قلم‌چی، ماز، گاج و...).
-* 📅 **تقویم سه‌گانه و ۴ زبان:** هجری شمسی، میلادی و قمری به همراه پشتیبانی کامل از زبان‌های فارسی، انگلیسی، عربی و اسپانیایی.
-
----
-
-## ۳. پشتیبان‌گیری و انتقال داده‌ها
-
-از منوی **تنظیمات (Settings)**، می‌توانید در هر لحظه بدون قطعی:
-* فایل کامل دیتابیس (`.db`) را بردارید و در سیستم دیگر بارگذاری (Restore) کنید.
-* خروجی کامل اکسل چندبرگی (`.xlsx`) یا فایل استاندارد `JSON v2` از تمام زمان‌های مطالعه و عادات خود دریافت نمایید.
+- **100% Offline, Local-First Clean Architecture:** Strict layering across pure domain engines (`src/domain/`), SQLite WAL + FTS5 Rust backend (`src-tauri/`), Zod-validated application services (`src/application/`), and modular React 18 / TypeScript 5 views. Zero cloud accounts, zero telemetry.
+- **Custom Graphical UI Primitives (Zero Native OS Dropdowns):** Every dropdown, filter, switcher, triple-calendar date picker, switch, tooltip, and confirmation dialog is built on custom graphical **Radix UI** primitives with keyboard navigation, portal collision clamping, and `@radix-ui/react-direction` RTL/LTR synchronization.
+- **4-Language i18n & Bundled Multi-Script Typography:**
+  - Full 100% UI translation in **Persian (`فارسی` · RTL)**, **English (`EN` · LTR)**, **Arabic (`العربية` · RTL)**, and **Spanish (`Español` · LTR)** with dynamic `dir`/`lang`/`data-script` switching and logical CSS layout.
+  - **7 locally bundled WOFF2 font families** (zero OS system font fallbacks): `Estedad` + `Vazirmatn` (Persian), `Cairo` + `IBM Plex Sans Arabic` (Arabic), `Plus Jakarta Sans` + `Inter` (English/Spanish), and `JetBrains Mono` with active-script numeral fallback for tabular timers, metrics, and charts.
+  - Triple-calendar engine (**Persian Jalali**, **Gregorian**, and **Islamic Hijri** with configurable `-2..+2` sighting offset and `0..6` day-rollover hour).
+- **10-Step First-Run Interactive Guided Tour:** Auto-launches cleanly on the very first run, starts with a live 4-language selector, suppresses the startup quote modal until onboarding finishes, spotlights every workspace across view transitions, persists completion, and can be replayed anytime from **Settings** or `Ctrl+K` / `⌘K`.
+- **Deep Focus Studio & Active Break Protocol:** Stopwatch + Smart Timer presets (`25–120m`), 4-stage cognitive recovery break modal with resume anchor notes, 20-20-20 eye-care reminders, overlap-safe net focus math, and procedural WebAudio Brown/White focus noise.
+- **Knowledge Vault, SM-2 SRS & Mock Exam Taraz Engine:** SQLite FTS5 full-text searchable notes, SuperMemo-2 spaced repetition deck, practice session logs with `1/3` negative marking, and weighted multi-subject Mock Exam analytics with customizable institute ceilings normalized to `0–10,000`.
+- **Pre-Migration Safety Backups & SHA-256 Verified Exports:** Automatically creates a timestamped `.pre-v4.bak` copy before migrating any existing v3.x SQLite database to schema version `4000`. Export and restore named-column SHA-256 verified JSON snapshots, SQLite `.db` binaries, UTF-8 BOM CSV bundles, and styled multi-sheet Excel (`.xlsx`) workbooks.
+- **5 Curated Themes & Power Command Palette:** `System`, `Light`, `Dark`, `Sepia`, and `OLED`, plus `Ctrl+K` / `⌘K` instant navigation and quick CLI actions (`f 45 #physics`, `r <concept>`, `til <note> #tag`, `test <total> <correct> <wrong> <topic>`).
 
 ---
 
-<details>
-<summary>🛠️ راهنمای توسعه‌دهندگان (کامپایل از سورس‌کد)</summary>
+## Local Development & Building from Source
 
-اگر توسعه‌دهنده هستید و قصد شخصی‌سازی یا توسعه کدهای برنامه را دارید:
-1. ابزارهای `Rust` و `Node.js 18+` را نصب کنید.
-2. دستورات زیر را اجرا نمایید:
+All v4.0.0 source code, dependencies, bundled fonts, Rust backend, and scripts are self-contained inside [`v4.0.0/`](./v4.0.0).
+
+### Prerequisites
+
+- **Node.js** 22+ and **pnpm** 12+
+- **Rust** toolchain (`rustup`, `cargo`)
+- Platform desktop build dependencies for [Tauri v2](https://v2.tauri.app/start/prerequisites/) (on Linux: `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libssl-dev`, `patchelf`, `pkg-config`)
+
+### Commands
+
 ```bash
-pnpm install
-pnpm --dir v3.16.3 vitest run
-pnpm --dir v3.16.3 tauri build
-```
-</details>
-
----
-
-# 🇬🇧 English User & Engineering Guide
-
-## 1. Instant Plug & Play (Zero Prerequisites Required)
-
-**Daymark v3.16.3** is distributed as a fully standalone, pre-compiled native Windows desktop application. **End-users do NOT need to install Node.js, Python, Rust, database drivers, or runtime environments.**
-
-* **Method 1 (Recommended Windows Setup):** Download [**Daymark_3.16.3_x64-setup.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/Daymark_3.16.3_x64-setup.exe) and launch it. It installs in seconds and provides a clean desktop launcher.
-* **Method 2 (Standalone Portable):** Download [**daymark.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/daymark.exe) and double-click to run immediately from any folder, USB flash drive, or laboratory workstation.
-
----
-
-## 2. Core Capabilities & Capabilities Matrix
-
-Daymark bridges the gap between atomic habit trackers and heavy project management suites, tailoring every telemetry pipeline for high-performance self-directed operators:
-
-* 🛡️ **100% Sovereign Local-First Architecture:** Absolute zero cloud telemetry. Database is stored on your machine at `%APPDATA%\com.daymark.app\daymark.db` with high-performance SQLite WAL concurrency.
-* ⏱️ **Deep Work Telemetry & Active Break Protocol:** Pomodoro countdowns and precision stopwatches coupled with a 4-phase cognitive reset sequence to prevent dopamine loops. Includes native procedural White/Brown noise synthesis.
-* 🔄 **Resilient Habit Engineering:** Quantitative (page count, question count) and binary habits, featuring a legitimate `Skip` protocol that protects your streaks during illness, travel, or scheduled rest days.
-* 🧠 **Algorithmic Knowledge Vault (SM-2 SRS):** Scientific spaced repetition engine scheduling formulas and concepts based on recall difficulty factors.
-* 📊 **Exam Telemetry & Institute Benchmarking:** Standard negative-score percentiles and normalized institution score calculations.
-* 📅 **Triple-Calendar & Full Quad-Lingual UI:** Seamlessly switch between Persian (Jalali), Gregorian, and Hijri calendars, with complete translations in English, Persian, Arabic, and Spanish.
-
----
-
-## 3. Data Portability & Disaster Recovery
-
-From the **Settings** view:
-* Export the complete SQLite database (`.db`) or restore backups safely with SHA-256 integrity validation.
-* Generate multi-tab spreadsheets (`.xlsx`), standard `JSON v2`, or UTF-8 BOM CSV exports anytime.
-
----
-
-<details>
-<summary>🛠️ Developer Guide (Compiling from Source)</summary>
-
-For software engineers wishing to contribute or customize the source code:
-```bash
-# Clone and install workspace dependencies
+cd v4.0.0
 pnpm install
 
-# Run unit test suite (21 tests)
-pnpm --dir v3.16.3 vitest run
+# Development server (Web or full Tauri desktop app)
+pnpm dev
+pnpm tauri dev
 
-# Build release binaries
-pnpm --dir v3.16.3 tauri build
+# Full verification suite
+pnpm typecheck      # Strict TypeScript check
+pnpm test           # Vitest domain + UI/i18n/onboarding suite
+pnpm build          # Production Vite bundle
+pnpm audit:ui       # Zero native <select>/date/OS-font & bundled WOFF2 check
+
+# Rust backend tests (migrations, pre-v4 backup, SHA-256 export/restore)
+cd src-tauri && cargo test --locked -- --nocapture
 ```
-</details>
 
----
+### Packaging Release Binaries
 
-# 🇸🇦 دليل المستخدم والتوثيق الهندسي (بالعربية)
+```powershell
+# Windows (PowerShell) -> stages into v4.0.0/releases/windows-x64/
+cd v4.0.0
+./scripts/build-release.ps1 -Arch x64
+```
 
-## ١. التثبيت الفوري والتشغيل المباشر (بدون أي متطلبات سابقة)
-
-تطبيق **Daymark الإصدار 3.16.3** هو برنامج مكتبي أصيل ومترجم وجاهز للتشغيل مباشرة على نظام ويندوز. **لا يحتاج المستخدم العادي إلى تثبيت أي برمجيات مساعدة، أو بيئات تطوير، أو خوادم خارجية.**
-
-* **الطريقة الأولى (ملف التثبيت التلقائي - مستحسن):** قم بتحميل [**Daymark_3.16.3_x64-setup.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/Daymark_3.16.3_x64-setup.exe) وتشغيله؛ سيتم التثبيت خلال ثوانٍ وإضافة اختصار مباشر على سطح المكتب.
-* **الطريقة الثانية (نسخة محمولة Portable):** قم بتنزيل [**daymark.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/daymark.exe) والنقر عليه مرتين للعمل فوراً من أي مجلد أو وحدة تخزين USB دون الحاجة لأي تثبيت.
-
----
-
-## ٢. أبرز ميزات نظام Daymark
-
-* 🛡️ **خصوصية مطلقة وعمل محلي 100% (Local-First):** لا يتم نقل أي بيانات خارج جهازك نهائياً؛ قاعدة البيانات محفوظة محلياً في مجلدك الآمن مع اعتماد نظام SQLite WAL فائق السرعة.
-* ⏱️ **غرفة التركيز العميق (Deep Focus):** مؤقت بومودورو وساعة إيقاف مع بروتوكول استراحة نشطة لمنع التشتت ومولد لأصوات التركيز (الضوضاء البيضاء والبنية).
-* 🔄 **إدارة العادات وسلاسل الالتزام المرنة:** دعم الأهداف الكمية (عدد الصفحات، المسائل، الدقائق) مع خاصية التخطي المبرر (`Skip`) لحماية سلاسل الإنجاز أثناء فترات الراحة.
-* 🧠 **بنك المعرفة والتكرار المتباعد (SM-2 SRS):** بطاقات استذكار علمية للمفاهيم والصيغ الرياضية تعتمد خوارزمية SuperMemo-2 لتحديد مواعيد المراجعة بدقة.
-* 📊 **سجل الاختبارات والتحليلات:** رصد درجات الاختبارات، وتطبيق معادلات خصم الإجابات الخاطئة، وحساب المعدلات الموزونة.
-* 📅 **تقويم ثلاثي ولغات متعددة:** دعم كامل للتقويم الهجري الشمسي والميلادي والهجري القمري، مع واجهات كاملة باللغة العربية، والفارسية، والإنجليزية، والإسبانية.
-
----
-
-## ٣. إدارة البيانات والنسخ الاحتياطي
-
-من قسم **الإعدادات (Settings)**:
-* تصدير واسترجاع قاعدة البيانات الكاملة (`.db`) مع التحقق من سلامة البيانات عبر خوارزمية SHA-256.
-* استخراج ملفات إكسل متعددة الصفحات (`.xlsx`) وملفات `JSON v2` بضغطة زر واحدة.
-
----
-
-<details>
-<summary>🛠️ دليل المطورين (البناء من الكود المصدري)</summary>
-
-للمطورين الراغبين في بناء المشروع بأنفسهم:
 ```bash
-pnpm install
-pnpm --dir v3.16.3 vitest run
-pnpm --dir v3.16.3 tauri build
+# macOS / Linux -> stages into v4.0.0/releases/<target>/
+cd v4.0.0
+chmod +x ./scripts/build-release.sh
+./scripts/build-release.sh macos-arm64   # or macos-x64 | linux-x64 | linux-arm64
 ```
-</details>
+
+Automated 6-target releases are configured in [`.github/workflows/release-v4.yml`](./.github/workflows/release-v4.yml) and run automatically when pushing any `v4.*` Git tag (or via `workflow_dispatch`).
 
 ---
 
-# 🇪🇸 Guía de Usuario y Especificaciones (en Español)
+## Archived Previous Versions
 
-## 1. Instalación Inmediata Sin Requisitos Previos (Plug & Play)
-
-**Daymark v3.16.3** es una aplicación de escritorio nativa para Windows, totalmente compilada y autónoma. **Los usuarios NO necesitan instalar Node.js, Python, Rust, bases de datos ni ningún software adicional.**
-
-* **Método 1 (Instalador recomendado):** Descargue [**Daymark_3.16.3_x64-setup.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/Daymark_3.16.3_x64-setup.exe) y ejecútelo. Se instalará en cuestión de segundos creando un acceso directo en el escritorio.
-* **Método 2 (Versión portátil ejecutable):** Descargue [**daymark.exe**](https://github.com/Abolfazl-Afkhami/Daymark/releases/download/v3.16.3/daymark.exe) y haga doble clic para usar el programa al instante sin necesidad de instalación (ideal para memorias USB).
+Previous historical versions (such as `v3.16.3/`) remain archived untouched in this repository for reference and migration traceability. Active development and releases live exclusively in [`v4.0.0/`](./v4.0.0).
 
 ---
 
-## 2. Capacidades y Módulos Principales
+## Author & License
 
-* 🛡️ **Privacidad Absoluta y Filosofía Local-First:** Funciona 100% fuera de línea sin servidores externos. La base de datos SQLite con modo WAL reside en `%APPDATA%\com.daymark.app\daymark.db`.
-* ⏱️ **Telemetría de Trabajo Profundo (Deep Focus):** Temporizador Pomodoro y cronómetro con protocolo guiado de descanso activo y generador de ruido blanco y marrón.
-* 🔄 **Ingeniería de Hábitos Resiliente:** Hábitos cuantitativos y binarios con sistema de exención justificada (`Skip`) para preservar rachas en días de descanso o enfermedad.
-* 🧠 **Bóveda de Conocimiento y Repetición Espaciada (SM-2 SRS):** Tarjetas de memoria científicas con intervalos automáticos calculados mediante el algoritmo SuperMemo-2.
-* 📊 **Telemetría de Exámenes y Métricas:** Registro de simulacros, cálculo automático de penalización por respuestas incorrectas y percentiles ponderados.
-* 📅 **Triple Calendario y 4 Idiomas:** Soporte dinámico para calendarios Gregoriano, Persa e Hijri; completamente traducido al español, inglés, persa y árabe.
+Designed and engineered by **Abolfazl Afkhami**:
 
----
+- **GitHub:** [github.com/Abolfazl-Afkhami](https://github.com/Abolfazl-Afkhami)
+- **Telegram:** [t.me/Afkhami_AI](https://t.me/Afkhami_AI)
+- **LinkedIn:** [linkedin.com/in/abolfazl-afkhami](https://linkedin.com/in/abolfazl-afkhami)
 
-## 3. Respaldo y Portabilidad de Datos
-
-Desde el menú de **Ajustes (Settings)**:
-* Exportación y restauración de la base de datos completa (`.db`) protegida con sumas de verificación SHA-256.
-* Generación instantánea de hojas de cálculo de Excel (`.xlsx`), archivos `JSON v2` y tablas CSV.
-
----
-
-<details>
-<summary>🛠️ Guía para Desarrolladores (Compilación desde el código fuente)</summary>
-
-Si desea modificar o compilar el código fuente por su cuenta:
-```bash
-pnpm install
-pnpm --dir v3.16.3 vitest run
-pnpm --dir v3.16.3 tauri build
-```
-</details>
-
----
-
-## 👨‍💻 توسعه‌دهنده و سازنده (Author & Developer)
-
-طراحی و پیاده‌سازی توسط **ابوالفضل افخمی (Abolfazl Afkhami)**:
-* 🪲 **GitHub:** [https://github.com/Abolfazl-Afkhami](https://github.com/Abolfazl-Afkhami)
-* ✈️ **Telegram:** [https://t.me/Afkhami_AI](https://t.me/Afkhami_AI)
-* 💼 **LinkedIn:** [https://linkedin.com/in/abolfazl-afkhami](https://linkedin.com/in/abolfazl-afkhami)
-
-## 📜 پروانه نرم‌افزار (License)
-این نرم‌افزار به صورت متن‌باز تحت پروانه **[MIT License](./LICENSE)** منتشر شده است.
+Released as open-source software under the **[MIT License](./LICENSE)**.

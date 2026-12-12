@@ -1,0 +1,243 @@
+name: Release Daymark v4.0.0 (6-Target Cross-Platform Matrix)
+
+on:
+  push:
+    tags:
+      - 'v4.*'
+  workflow_dispatch:
+    inputs:
+      working_dir:
+        description: 'Path to Daymark v4.0.0 project root (use "v4.0.0" in monorepo, or "." if standalone repo)'
+        required: false
+        default: 'v4.0.0'
+
+permissions:
+  contents: write
+
+env:
+  WORKING_DIR: ${{ github.event.inputs.working_dir || 'v4.0.0' }}
+
+jobs:
+  verify:
+    name: Typecheck, Unit/UI Tests, Audit & Cargo Tests
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve project root
+        id: root
+        shell: bash
+        run: |
+          if [ -f "${WORKING_DIR}/package.json" ]; then
+            echo "dir=${WORKING_DIR}" >> "$GITHUB_OUTPUT"
+          elif [ -f "./package.json" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate package.json in ${WORKING_DIR} or ." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: '${{ steps.root.outputs.dir }}/pnpm-lock.yaml'
+
+      - name: Install Linux Tauri v2 dependencies (libwebkit2gtk-4.1-dev)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            file \
+            patchelf \
+            libssl-dev \
+            pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, Vitest, Production Build & UI/Font Audit
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+          pnpm audit:ui
+
+      - name: Rust Backend Tests (Migrations, Pre-v4 Backup & SHA-256 Exports)
+        working-directory: ${{ steps.root.outputs.dir }}/src-tauri
+        run: cargo test --locked -- --nocapture
+
+  build-matrix:
+    name: Build ${{ matrix.label }}
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS (both arm64 and x64 compiled cleanly on macos-14; macos-13 is retired)
+          - label: macos-arm64
+            os: macos-14
+            rust_target: aarch64-apple-darwin
+          - label: macos-x64
+            os: macos-14
+            rust_target: x86_64-apple-darwin
+          # Windows (native x64 & native arm64 runners)
+          - label: windows-x64
+            os: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+          - label: windows-arm64
+            os: windows-11-arm
+            rust_target: aarch64-pc-windows-msvc
+          # Linux (native x64 & native arm64 runners with Tauri v2 libwebkit2gtk-4.1-dev)
+          - label: linux-x64
+            os: ubuntu-22.04
+            rust_target: x86_64-unknown-linux-gnu
+          - label: linux-arm64
+            os: ubuntu-24.04-arm
+            rust_target: aarch64-unknown-linux-gnu
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve project root
+        id: root
+        shell: bash
+        run: |
+          if [ -f "${WORKING_DIR}/package.json" ]; then
+            echo "dir=${WORKING_DIR}" >> "$GITHUB_OUTPUT"
+          elif [ -f "./package.json" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate package.json in ${WORKING_DIR} or ." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: '${{ steps.root.outputs.dir }}/pnpm-lock.yaml'
+
+      - name: Install Linux Tauri v2 system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            file \
+            patchelf \
+            libssl-dev \
+            pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: '${{ steps.root.outputs.dir }}/src-tauri -> target'
+
+      - name: Install dependencies
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Build & stage release artifacts (Windows)
+        if: runner.os == 'Windows'
+        working-directory: ${{ steps.root.outputs.dir }}
+        shell: pwsh
+        run: |
+          $arch = if ('${{ matrix.label }}' -eq 'windows-arm64') { 'arm64' } else { 'x64' }
+          ./scripts/build-release.ps1 -Arch $arch
+
+      - name: Build & stage release artifacts (macOS & Linux)
+        if: runner.os != 'Windows'
+        working-directory: ${{ steps.root.outputs.dir }}
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        shell: bash
+        run: |
+          chmod +x ./scripts/build-release.sh
+          ./scripts/build-release.sh "${{ matrix.label }}"
+
+      - name: Upload target artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daymark-${{ matrix.label }}
+          path: ${{ steps.root.outputs.dir }}/releases/${{ matrix.label }}/**
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release (${{ github.ref_name }})
+    needs: build-matrix
+    if: startsWith(github.ref, 'refs/tags/v4.')
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download all 6 platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+
+      - name: Stage combined release assets & generate SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-upload
+          find release-artifacts -type f ! -name 'SHA256SUMS.txt' -exec cp -f {} release-upload/ \;
+          (
+            cd release-upload
+            LC_ALL=C sha256sum * > SHA256SUMS.txt
+          )
+          echo "=== Staged Release Assets ==="
+          ls -lh release-upload
+          echo "=== Combined SHA256SUMS.txt ==="
+          cat release-upload/SHA256SUMS.txt
+
+      - name: Publish official GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Daymark ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: release-upload/*
+          body: |
+            ## Daymark ${{ github.ref_name }} — Cross-Platform Local-First Personal OS
+
+            **Daymark v4.0.0** is a ground-up standalone rewrite delivering major upgrades in architecture, performance, typography, visual polish, and cross-platform packaging.
+
+            ### Highlights
+            - **100% Local-First & Offline:** Zero cloud accounts or telemetry; fast Rust + SQLite WAL + FTS5 backend.
+            - **Custom Graphical Radix UI (Zero Native OS Dropdowns):** Portal-clamped selects, triple-calendar pickers, switches, tooltips, and dialogs synchronized with `@radix-ui/react-direction` for native RTL/LTR behavior.
+            - **4 Languages & Locally Bundled Multi-Script Typography:** Complete translations in **Persian (`fa` · RTL)**, **English (`en` · LTR)**, **Arabic (`ar` · RTL)**, and **Spanish (`es` · LTR)** powered by 7 bundled offline WOFF2 font families (`Estedad`, `Vazirmatn`, `Cairo`, `IBM Plex Sans Arabic`, `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`).
+            - **10-Step First-Run Interactive Guided Tour:** Launches automatically on clean first run with a live 4-language selector and can be replayed anytime from **Settings**.
+            - **Deep Focus Studio, Knowledge Vault & SM-2/Taraz Engine:** Stopwatch + Smart Timer (`25–120m`), 4-stage Active Break Protocol, procedural Brown/White focus audio, FTS5 searchable notes, SM-2 spaced repetition, and normalized `0–10,000` mock exam analytics.
+            - **Safe v3 -> v4 Migration & Verified Backups:** Automatically writes a timestamped `.pre-v4.bak` safety backup before migrating existing v3.x SQLite databases, plus SHA-256 verified `.db`, `.json`, `.csv`, and `.xlsx` exports.
+
+            ### Platform Downloads
+            - **macOS Apple Silicon (`arm64`):** `*_aarch64.dmg` / `*_macos-arm64.app.tar.gz`
+            - **macOS Intel (`x64`):** `*_x64.dmg` / `*_macos-x64.app.tar.gz`
+            - **Windows 64-bit (`x64`):** `*_windows-x64_setup.exe` (installer) / `*_windows-x64_portable.exe` (standalone)
+            - **Windows ARM64 (`arm64`):** `*_windows-arm64_setup.exe` / `*_windows-arm64_portable.exe`
+            - **Linux 64-bit (`x64`):** `*_amd64.deb` / `*_amd64.AppImage` / `*_linux-x64`
+            - **Linux ARM64 (`arm64`):** `*_arm64.deb` / `*_aarch64.AppImage` / `*_linux-arm64`
+
+            Verify integrity of any downloaded file using the attached `SHA256SUMS.txt`.

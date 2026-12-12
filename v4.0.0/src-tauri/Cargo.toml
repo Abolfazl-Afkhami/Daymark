@@ -1,0 +1,31 @@
+[package]
+name = "daymark"
+version = "4.0.0"
+description = "Daymark v4.0.0 — Local-First Personal OS for Deep Work, Habit Engineering & Knowledge Retention"
+authors = ["Abolfazl Afkhami"]
+edition = "2021"
+
+[lib]
+name = "daymark_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+rusqlite = { version = "0.32", features = ["bundled-full", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rust_xlsxwriter = "0.79"
+sha2 = "0.10"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,33 @@
+/* Locally bundled variable & multi-weight fonts — 100% offline, zero external CDN */
+@import '@fontsource-variable/estedad';
+@import '@fontsource-variable/vazirmatn';
+@import '@fontsource-variable/cairo';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Persian (fa — RTL): Estedad display + Vazirmatn crisp body */
+:root,
+html[data-script='fa'] {
+  --font-display: 'Estedad Variable', 'Vazirmatn Variable';
+  --font-body: 'Vazirmatn Variable', 'Estedad Variable';
+  --font-mono: 'JetBrains Mono Variable', var(--font-body), monospace;
+}
+
+/* Arabic (ar — RTL): Cairo expressive display + IBM Plex Sans Arabic editorial body */
+html[data-script='ar'] {
+  --font-display: 'Cairo Variable', 'IBM Plex Sans Arabic';
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo Variable';
+  --font-mono: 'JetBrains Mono Variable', var(--font-body), monospace;
+}
+
+/* Latin (en, es — LTR): Plus Jakarta Sans display + Inter crisp UI body */
+html[data-script='latin'] {
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable';
+  --font-body: 'Inter Variable', 'Plus Jakarta Sans Variable';
+  --font-mono: 'JetBrains Mono Variable', var(--font-body), monospace;
+}
