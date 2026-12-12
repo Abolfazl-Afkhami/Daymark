@@ -22,8 +22,8 @@ Native pre-compiled packages and combined `SHA256SUMS.txt` checksums are publish
 
 | Platform | Architecture | Rust Target | Local Build Script | CI Runner |
 | :--- | :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (`arm64`) | `aarch64-apple-darwin` | `./scripts/build-release.sh macos-arm64` | `macos-14` |
-| **macOS** | Intel (`x64`) | `x86_64-apple-darwin` | `./scripts/build-release.sh macos-x64` | `macos-14` |
+| **macOS** | Apple Silicon (`arm64`) | `aarch64-apple-darwin` | `./scripts/build-release.sh macos-arm64` | `macos-15` |
+| **macOS** | Intel (`x64`) | `x86_64-apple-darwin` | `./scripts/build-release.sh macos-x64` | `macos-15` |
 | **Windows** | 64-bit (`x64`) | `x86_64-pc-windows-msvc` | `./scripts/build-release.ps1 -Arch x64` | `windows-latest` |
 | **Windows** | ARM64 (`arm64`) | `aarch64-pc-windows-msvc` | `./scripts/build-release.ps1 -Arch arm64` | `windows-11-arm` |
 | **Linux** | 64-bit (`x64`) | `x86_64-unknown-linux-gnu` | `./scripts/build-release.sh linux-x64` | `ubuntu-22.04` |
