@@ -1,0 +1,108 @@
+/* Daymark v4.1.0 Semantic Theme Tokens */
+
+/* 1. Light Theme */
+:root,
+[data-theme='light'] {
+  --bg-canvas: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f8;
+  --bg-overlay: rgba(255, 255, 255, 0.96);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-primary: #2563eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.11);
+  --status-complete: #16a34a;
+  --status-partial: #d97706;
+  --status-skipped: #64748b;
+  --status-missed: #dc2626;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 12px 32px -4px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 24px 60px -12px rgba(15, 23, 42, 0.28);
+  color-scheme: light;
+}
+
+/* 2. Dark Theme (Default) */
+.dark,
+[data-theme='dark'] {
+  --bg-canvas: #080c15;
+  --bg-surface: #111827;
+  --bg-elevated: #1b2538;
+  --bg-overlay: rgba(17, 24, 39, 0.96);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --accent-primary: #3b82f6;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --status-complete: #22c55e;
+  --status-partial: #f59e0b;
+  --status-skipped: #94a3b8;
+  --status-missed: #ef4444;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-popover: 0 16px 40px -6px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 28px 64px -12px rgba(0, 0, 0, 0.72);
+  color-scheme: dark;
+}
+
+/* 3. Sepia Theme (Editorial Reading) */
+[data-theme='sepia'] {
+  --bg-canvas: #f3ead6;
+  --bg-surface: #fcf7eb;
+  --bg-elevated: #e9dec5;
+  --bg-overlay: rgba(252, 247, 235, 0.97);
+  --text-primary: #2b211b;
+  --text-secondary: #685549;
+  --text-tertiary: #8c7666;
+  --border-subtle: #d9cbb0;
+  --border-strong: #c2b090;
+  --accent-primary: #b45309;
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.13);
+  --status-complete: #15803d;
+  --status-partial: #b45309;
+  --status-skipped: #78716c;
+  --status-missed: #b91c1c;
+  --shadow-card: 0 1px 2px rgba(44, 34, 30, 0.06), 0 4px 12px rgba(44, 34, 30, 0.05);
+  --shadow-popover: 0 14px 34px -4px rgba(44, 34, 30, 0.18), 0 4px 10px rgba(44, 34, 30, 0.08);
+  --shadow-modal: 0 24px 60px -12px rgba(44, 34, 30, 0.32);
+  color-scheme: light;
+}
+
+/* 4. Midnight OLED Theme */
+[data-theme='oled'] {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0e;
+  --bg-elevated: #14141b;
+  --bg-overlay: rgba(10, 10, 14, 0.98);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --border-subtle: #1f1f29;
+  --border-strong: #323244;
+  --accent-primary: #6366f1;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.17);
+  --status-complete: #10b981;
+  --status-partial: #f59e0b;
+  --status-skipped: #71717a;
+  --status-missed: #f43f5e;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-popover: 0 18px 44px -6px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-modal: 0 28px 68px -12px rgba(0, 0, 0, 0.92);
+  color-scheme: dark;
+}

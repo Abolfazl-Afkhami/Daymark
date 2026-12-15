@@ -1,4 +1,4 @@
-name: Release Daymark v4.0.0 (6-Target Cross-Platform Matrix)
+name: Release Daymark v4.1.0 (6-Target Cross-Platform Matrix)
 
 on:
   push:
@@ -7,15 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       working_dir:
-        description: 'Path to Daymark v4.0.0 project root (use "v4.0.0" in monorepo, or "." if standalone repo)'
+        description: 'Path to Daymark v4.1.0 project root (use "v4.1.0" in monorepo, or "." if standalone repo)'
         required: false
-        default: 'v4.0.0'
+        default: 'v4.1.0'
 
 permissions:
   contents: write
 
 env:
-  WORKING_DIR: ${{ github.event.inputs.working_dir || 'v4.0.0' }}
+  WORKING_DIR: ${{ github.event.inputs.working_dir || 'v4.1.0' }}
 
 jobs:
   verify:
@@ -74,7 +74,7 @@ jobs:
           pnpm build
           pnpm audit:ui
 
-      - name: Rust Backend Tests (Migrations, Pre-v4 Backup & SHA-256 Exports)
+      - name: Rust Backend Tests (Migrations, Pre-v4 Backup, Watchdog & SHA-256 Exports)
         working-directory: ${{ steps.root.outputs.dir }}/src-tauri
         run: cargo test --locked -- --nocapture
 
@@ -85,7 +85,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # macOS (both arm64 and x64 compiled cleanly on macos-15; macos-13/14 are retired)
+          # macOS (both arm64 and x64 compiled cleanly on macos-15)
           - label: macos-arm64
             os: macos-15
             rust_target: aarch64-apple-darwin
@@ -220,24 +220,24 @@ jobs:
           fail_on_unmatched_files: true
           files: release-upload/*
           body: |
-            ## Daymark ${{ github.ref_name }} — Cross-Platform Local-First Personal OS
+            ## Daymark ${{ github.ref_name }} — Local-First Cross-Platform Desktop OS
 
-            **Daymark v4.0.0** is a ground-up standalone rewrite delivering major upgrades in architecture, performance, typography, visual polish, and cross-platform packaging.
+            **Daymark v4.1.0** introduces a ground-up Smart Timer engine, native fullscreen & urgent break-alert surfacing over fullscreen apps, a rebuilt Today's Dashboard, a complete Analytics overhaul with a custom multi-calendar date-range picker, full-viewport responsive desktop layouts, and refined terminology across all 4 languages.
 
-            ### Highlights
-            - **100% Local-First & Offline:** Zero cloud accounts or telemetry; fast Rust + SQLite WAL + FTS5 backend.
-            - **Custom Graphical Radix UI (Zero Native OS Dropdowns):** Portal-clamped selects, triple-calendar pickers, switches, tooltips, and dialogs synchronized with `@radix-ui/react-direction` for native RTL/LTR behavior.
-            - **4 Languages & Locally Bundled Multi-Script Typography:** Complete translations in **Persian (`fa` · RTL)**, **English (`en` · LTR)**, **Arabic (`ar` · RTL)**, and **Spanish (`es` · LTR)** powered by 7 bundled offline WOFF2 font families (`Estedad`, `Vazirmatn`, `Cairo`, `IBM Plex Sans Arabic`, `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`).
-            - **10-Step First-Run Interactive Guided Tour:** Launches automatically on clean first run with a live 4-language selector and can be replayed anytime from **Settings**.
-            - **Deep Focus Studio, Knowledge Vault & SM-2/Taraz Engine:** Stopwatch + Smart Timer (`25–120m`), 4-stage Active Break Protocol, procedural Brown/White focus audio, FTS5 searchable notes, SM-2 spaced repetition, and normalized `0–10,000` mock exam analytics.
-            - **Safe v3 -> v4 Migration & Verified Backups:** Automatically writes a timestamped `.pre-v4.bak` safety backup before migrating existing v3.x SQLite databases, plus SHA-256 verified `.db`, `.json`, `.csv`, and `.xlsx` exports.
+            ### What's New in v4.1.0
+            - **Rebuilt Smart Timer & Visible Progress Ring:** Drift-free wall-clock timestamp FSM (`timer-engine.ts`), custom durations (`1–240m`), live `+5m` extension, reset, net-focus tracking excluding pause gaps, and a vivid dual-layer SVG progress ring with a luminous tip indicator.
+            - **Native `F11` Fullscreen & Fullscreen-Bypassing Break Alerts:** Press `F11` (or click the header toggle / Command Palette action) to toggle fullscreen. A native Rust background watchdog thread (`timer.rs`) paired with Win32 foreground promotion (`window_ctrl.rs`) ensures Daymark reliably surfaces above other applications — even fullscreen apps — at the exact moment a focus session ends.
+            - **Rebuilt Today's Dashboard:** Full-viewport 12-column workspace featuring a Daily Score ring, 4 KPI cards with 7-day trend comparisons, interactive 7-day momentum bar chart, today's focus timeline & category breakdown, live timer / 1-click quick-launch presets, SM-2 due review previews, and active goal progress.
+            - **Rebuilt Analytics + Custom Multi-Calendar Date Range Picker:** Switch between `7d`, `14d`, `30d`, `90d`, `All`, or pick any custom **From → To** date range via the graphical triple-calendar (**Jalali / Gregorian / Hijri**) picker with quick shortcuts (*This Week*, *This Month*, *Last Month*), period-over-period delta badges, 6 interactive Recharts visualizations, 26-week aligned activity heatmap, and per-habit consistency leaderboard.
+            - **Full-Viewport Responsive Layouts & Centered `Ctrl+K` Palette:** Removed the narrow `max-w-6xl` bottleneck so every view utilizes widescreen and fullscreen displays (`max-w-[2200px]`), centered the `Ctrl+K` / `⌘K` Command Palette vertically, and unified clean, natural navigation & section names across **Persian (`fa`)**, **English (`en`)**, **Arabic (`ar`)**, and **Spanish (`es`)**.
+            - **Stability & Data Integrity Fixes:** Fixed project `ON_HOLD` status constraint, habit pause-period logging, custom exam institute labels, practice-session cascade deletion, logical-day midnight rollover, and live `System` theme switching.
 
-            ### Platform Downloads
-            - **macOS Apple Silicon (`arm64`):** `*_aarch64.dmg` / `*_macos-arm64.app.tar.gz`
-            - **macOS Intel (`x64`):** `*_x64.dmg` / `*_macos-x64.app.tar.gz`
-            - **Windows 64-bit (`x64`):** `*_windows-x64_setup.exe` (installer) / `*_windows-x64_portable.exe` (standalone)
-            - **Windows ARM64 (`arm64`):** `*_windows-arm64_setup.exe` / `*_windows-arm64_portable.exe`
-            - **Linux 64-bit (`x64`):** `*_amd64.deb` / `*_amd64.AppImage` / `*_linux-x64`
-            - **Linux ARM64 (`arm64`):** `*_arm64.deb` / `*_aarch64.AppImage` / `*_linux-arm64`
+            ### Platform Downloads (6 Native Desktop Targets)
+            - **macOS Apple Silicon (`arm64`):** `Daymark_4.1.0_aarch64.dmg` · `Daymark_4.1.0_macos-arm64.app.tar.gz`
+            - **macOS Intel (`x64`):** `Daymark_4.1.0_x64.dmg` · `Daymark_4.1.0_macos-x64.app.tar.gz`
+            - **Windows 64-bit (`x64`):** `Daymark_4.1.0_windows-x64_setup.exe` · `Daymark_4.1.0_windows-x64_portable.exe`
+            - **Windows ARM64 (`arm64`):** `Daymark_4.1.0_windows-arm64_setup.exe` · `Daymark_4.1.0_windows-arm64_portable.exe`
+            - **Linux 64-bit (`x64`):** `Daymark_4.1.0_amd64.deb` · `Daymark_4.1.0_amd64.AppImage` · `Daymark_4.1.0_linux-x64`
+            - **Linux ARM64 (`arm64`):** `Daymark_4.1.0_arm64.deb` · `Daymark_4.1.0_aarch64.AppImage` · `Daymark_4.1.0_linux-arm64`
 
             Verify integrity of any downloaded file using the attached `SHA256SUMS.txt`.

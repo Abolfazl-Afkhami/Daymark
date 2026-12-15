@@ -1,0 +1,243 @@
+name: Release Daymark v4.1.0 (6-Target Cross-Platform Matrix)
+
+on:
+  push:
+    tags:
+      - 'v4.*'
+  workflow_dispatch:
+    inputs:
+      working_dir:
+        description: 'Path to Daymark v4.1.0 project root (use "v4.1.0" in monorepo, or "." if standalone repo)'
+        required: false
+        default: 'v4.1.0'
+
+permissions:
+  contents: write
+
+env:
+  WORKING_DIR: ${{ github.event.inputs.working_dir || 'v4.1.0' }}
+
+jobs:
+  verify:
+    name: Typecheck, Unit/UI Tests, Audit & Cargo Tests
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve project root
+        id: root
+        shell: bash
+        run: |
+          if [ -f "${WORKING_DIR}/package.json" ]; then
+            echo "dir=${WORKING_DIR}" >> "$GITHUB_OUTPUT"
+          elif [ -f "./package.json" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate package.json in ${WORKING_DIR} or ." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: '${{ steps.root.outputs.dir }}/pnpm-lock.yaml'
+
+      - name: Install Linux Tauri v2 dependencies (libwebkit2gtk-4.1-dev)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            file \
+            patchelf \
+            libssl-dev \
+            pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, Vitest, Production Build & UI/Font Audit
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+          pnpm audit:ui
+
+      - name: Rust Backend Tests (Migrations, Pre-v4 Backup, Watchdog & SHA-256 Exports)
+        working-directory: ${{ steps.root.outputs.dir }}/src-tauri
+        run: cargo test --locked -- --nocapture
+
+  build-matrix:
+    name: Build ${{ matrix.label }}
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macOS (both arm64 and x64 compiled cleanly on macos-15)
+          - label: macos-arm64
+            os: macos-15
+            rust_target: aarch64-apple-darwin
+          - label: macos-x64
+            os: macos-15
+            rust_target: x86_64-apple-darwin
+          # Windows (native x64 & native arm64 runners)
+          - label: windows-x64
+            os: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+          - label: windows-arm64
+            os: windows-11-arm
+            rust_target: aarch64-pc-windows-msvc
+          # Linux (native x64 & native arm64 runners with Tauri v2 libwebkit2gtk-4.1-dev)
+          - label: linux-x64
+            os: ubuntu-22.04
+            rust_target: x86_64-unknown-linux-gnu
+          - label: linux-arm64
+            os: ubuntu-24.04-arm
+            rust_target: aarch64-unknown-linux-gnu
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve project root
+        id: root
+        shell: bash
+        run: |
+          if [ -f "${WORKING_DIR}/package.json" ]; then
+            echo "dir=${WORKING_DIR}" >> "$GITHUB_OUTPUT"
+          elif [ -f "./package.json" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate package.json in ${WORKING_DIR} or ." >&2
+            exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: '${{ steps.root.outputs.dir }}/pnpm-lock.yaml'
+
+      - name: Install Linux Tauri v2 system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            file \
+            patchelf \
+            libssl-dev \
+            pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: '${{ steps.root.outputs.dir }}/src-tauri -> target'
+
+      - name: Install dependencies
+        working-directory: ${{ steps.root.outputs.dir }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Build & stage release artifacts (Windows)
+        if: runner.os == 'Windows'
+        working-directory: ${{ steps.root.outputs.dir }}
+        shell: pwsh
+        run: |
+          $arch = if ('${{ matrix.label }}' -eq 'windows-arm64') { 'arm64' } else { 'x64' }
+          ./scripts/build-release.ps1 -Arch $arch
+
+      - name: Build & stage release artifacts (macOS & Linux)
+        if: runner.os != 'Windows'
+        working-directory: ${{ steps.root.outputs.dir }}
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        shell: bash
+        run: |
+          chmod +x ./scripts/build-release.sh
+          ./scripts/build-release.sh "${{ matrix.label }}"
+
+      - name: Upload target artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daymark-${{ matrix.label }}
+          path: ${{ steps.root.outputs.dir }}/releases/${{ matrix.label }}/**
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release (${{ github.ref_name }})
+    needs: build-matrix
+    if: startsWith(github.ref, 'refs/tags/v4.')
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download all 6 platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+
+      - name: Stage combined release assets & generate SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-upload
+          find release-artifacts -type f ! -name 'SHA256SUMS.txt' -exec cp -f {} release-upload/ \;
+          (
+            cd release-upload
+            LC_ALL=C sha256sum * > SHA256SUMS.txt
+          )
+          echo "=== Staged Release Assets ==="
+          ls -lh release-upload
+          echo "=== Combined SHA256SUMS.txt ==="
+          cat release-upload/SHA256SUMS.txt
+
+      - name: Publish official GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Daymark ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: release-upload/*
+          body: |
+            ## Daymark ${{ github.ref_name }} — Local-First Cross-Platform Desktop OS
+
+            **Daymark v4.1.0** introduces a ground-up Smart Timer engine, native fullscreen & urgent break-alert surfacing over fullscreen apps, a rebuilt Today's Dashboard, a complete Analytics overhaul with a custom multi-calendar date-range picker, full-viewport responsive desktop layouts, and refined terminology across all 4 languages.
+
+            ### What's New in v4.1.0
+            - **Rebuilt Smart Timer & Visible Progress Ring:** Drift-free wall-clock timestamp FSM (`timer-engine.ts`), custom durations (`1–240m`), live `+5m` extension, reset, net-focus tracking excluding pause gaps, and a vivid dual-layer SVG progress ring with a luminous tip indicator.
+            - **Native `F11` Fullscreen & Fullscreen-Bypassing Break Alerts:** Press `F11` (or click the header toggle / Command Palette action) to toggle fullscreen. A native Rust background watchdog thread (`timer.rs`) paired with Win32 foreground promotion (`window_ctrl.rs`) ensures Daymark reliably surfaces above other applications — even fullscreen apps — at the exact moment a focus session ends.
+            - **Rebuilt Today's Dashboard:** Full-viewport 12-column workspace featuring a Daily Score ring, 4 KPI cards with 7-day trend comparisons, interactive 7-day momentum bar chart, today's focus timeline & category breakdown, live timer / 1-click quick-launch presets, SM-2 due review previews, and active goal progress.
+            - **Rebuilt Analytics + Custom Multi-Calendar Date Range Picker:** Switch between `7d`, `14d`, `30d`, `90d`, `All`, or pick any custom **From → To** date range via the graphical triple-calendar (**Jalali / Gregorian / Hijri**) picker with quick shortcuts (*This Week*, *This Month*, *Last Month*), period-over-period delta badges, 6 interactive Recharts visualizations, 26-week aligned activity heatmap, and per-habit consistency leaderboard.
+            - **Full-Viewport Responsive Layouts & Centered `Ctrl+K` Palette:** Removed the narrow `max-w-6xl` bottleneck so every view utilizes widescreen and fullscreen displays (`max-w-[2200px]`), centered the `Ctrl+K` / `⌘K` Command Palette vertically, and unified clean, natural navigation & section names across **Persian (`fa`)**, **English (`en`)**, **Arabic (`ar`)**, and **Spanish (`es`)**.
+            - **Stability & Data Integrity Fixes:** Fixed project `ON_HOLD` status constraint, habit pause-period logging, custom exam institute labels, practice-session cascade deletion, logical-day midnight rollover, and live `System` theme switching.
+
+            ### Platform Downloads (6 Native Desktop Targets)
+            - **macOS Apple Silicon (`arm64`):** `Daymark_4.1.0_aarch64.dmg` · `Daymark_4.1.0_macos-arm64.app.tar.gz`
+            - **macOS Intel (`x64`):** `Daymark_4.1.0_x64.dmg` · `Daymark_4.1.0_macos-x64.app.tar.gz`
+            - **Windows 64-bit (`x64`):** `Daymark_4.1.0_windows-x64_setup.exe` · `Daymark_4.1.0_windows-x64_portable.exe`
+            - **Windows ARM64 (`arm64`):** `Daymark_4.1.0_windows-arm64_setup.exe` · `Daymark_4.1.0_windows-arm64_portable.exe`
+            - **Linux 64-bit (`x64`):** `Daymark_4.1.0_amd64.deb` · `Daymark_4.1.0_amd64.AppImage` · `Daymark_4.1.0_linux-x64`
+            - **Linux ARM64 (`arm64`):** `Daymark_4.1.0_arm64.deb` · `Daymark_4.1.0_aarch64.AppImage` · `Daymark_4.1.0_linux-arm64`
+
+            Verify integrity of any downloaded file using the attached `SHA256SUMS.txt`.

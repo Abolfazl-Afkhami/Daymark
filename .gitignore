@@ -69,3 +69,9 @@ v4.0.0/node_modules/
 v4.0.0/dist/
 v4.0.0/src-tauri/target/
 v4.0.0/releases/
+
+# v4.1.0 standalone build artifacts & local release staging
+v4.1.0/node_modules/
+v4.1.0/dist/
+v4.1.0/src-tauri/target/
+v4.1.0/releases/
